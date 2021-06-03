@@ -14,6 +14,10 @@ singularity run /usr/local/lib/singularity/saige.sif
 ## Running SAIGE for single variant association tests
 ### SAIGE
 ![2 steps in SAIGE](./SAIGE_outline.png)
+## SAIGE has two steps
+![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
+
+
 ### Step 1: fitting the null logistic/linear mixed model
 * For **binary traits**, a null logistic mixed model will be fitted (*--traitType=binary*).  <br/>
 * For **quantitative traits**, a null linear mixed model will be fitted (*--traitType=quantitative*) and needs to be inverse normalized (*--invNormalize=TRUE*) <br/>
