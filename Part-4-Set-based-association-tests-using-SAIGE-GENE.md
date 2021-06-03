@@ -78,20 +78,20 @@ step1_fitNULLGLMM.R     \
         --IsOverwriteVarianceRatioFile=TRUE
 ```
 
---plinkFile Path to plink file for creating the genetic relationship matrix (GRM)
---phenoFile Path to the phenotype file
---phenoCol Column name for phenotype to be tested in the phenotype file
---covarColList List of covariates (comma separated), matching column names in the phenotype file
---sampleIDColinphenoFile Column name of sample IDs in the phenotype file
---traitType binary/quantitative
---outputPrefix Path and prefix of the output files
---outputPrefix_varRatio Path and prefix of the output the variance ratio file. if not specified, it will be set as the outputPrefix
---sparseGRMFile Path to the pre-calculated sparse GRM file in Step 0.
---sparseGRMSampleIDFile Path to the sample ID file for the pre-calculated sparse GRM in Step 0
---nThreads number of CPUs to be used for Step 1. **Note:** the computation time linearly decreases as the nThreads increases
---IsSparseKin whether to use the sparse pre-computed sparse GRM to estimate the variance ratio. Needs to be TRUE for gene-based tests for rare variants  
---isCateVarianceRatio Whether to estimate variance ratio based on different MAC categories. Needs to be TRUE for gene-based tests for rare variants
---IsOverwriteVarianceRatioFile Whether to overwrite the variance ratio file if the file already exist
+* --plinkFile Path to plink file for creating the genetic relationship matrix (GRM)
+* --phenoFile Path to the phenotype file
+* --phenoCol Column name for phenotype to be tested in the phenotype file
+* --covarColList List of covariates (comma separated), matching column names in the phenotype file
+* --sampleIDColinphenoFile Column name of sample IDs in the phenotype file
+* --traitType binary/quantitative
+* --outputPrefix Path and prefix of the output files
+* --outputPrefix_varRatio Path and prefix of the output the variance ratio file. if not specified, it will be set as the outputPrefix
+* --sparseGRMFile Path to the pre-calculated sparse GRM file in Step 0.
+* --sparseGRMSampleIDFile Path to the sample ID file for the pre-calculated sparse GRM in Step 0
+* --nThreads number of CPUs to be used for Step 1. **Note:** the computation time linearly decreases as the nThreads increases
+* --IsSparseKin whether to use the sparse pre-computed sparse GRM to estimate the variance ratio. Needs to be TRUE for gene-based tests for rare variants  
+* --isCateVarianceRatio Whether to estimate variance ratio based on different MAC categories. Needs to be TRUE for gene-based tests for rare variants
+* --IsOverwriteVarianceRatioFile Whether to overwrite the variance ratio file if the file already exists
 
 For more detailed parameter list. You may run
 
@@ -244,7 +244,7 @@ step2_SPAtests.R \
         --vcfFileIndex=./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz.csi \
         --vcfField=DS \
         --chrom=chr1 \
-	      --minMAF=0 \
+	--minMAF=0 \
         --minMAC=0.5 \
         --maxMAFforGroupTest=0.01       \
         --GMMATmodelFile=./output/example_binary.rda \
@@ -256,23 +256,23 @@ step2_SPAtests.R \
         --IsSingleVarinGroupTest=TRUE
 ```    
 
---vcfFile Path to vcf file
---vcfFileIndex Path to vcf index file. Indexed by tabix. Path to index for vcf file by tabix, .tbi file by tabix -c -p vcf file.vcf.gz
---vcfField DS for dosages or GT for genotypes
---chrom string chromosome in vcf to be tested. The string needs to exactly match the chromosome string in the vcf/sav file. For example, '1' does not match 'chr1'
---minMAF Minimum minor allele frequency for markers to be tested
---minMAC 	Minimum minor allele count for markers to be tested. The higher threshold between minMAC and minMAF will be used
---maxMAFforGroupTest Maximum MAF for markers tested in group test
---GMMATmodelFile Path to the input file containing the glmm model, which is output from step 1
---varianceRatioFile Path to the input file containing the variance ratio, which is output from the step 1
---SAIGEOutputFile Path to the output file containing assoc test results
---numLinesOutput Number of sets to be output to the file each time
---groupFile Path to the file containing the group information for set-based tests. Each line is for one set of variants.
---sparseSigmaFile Path to the file containing the sparse Sigma output by step 1
---IsSingleVarinGroupTest 	Whether to perform single-variant assoc tests for genetic markers included in the set-based tests.
+* --vcfFile Path to vcf file
+* --vcfFileIndex Path to vcf index file. Indexed by tabix. Path to index for vcf file by tabix, .tbi file by tabix -c -p vcf file.vcf.gz
+* --vcfField DS for dosages or GT for genotypes
+* --chrom string chromosome in vcf to be tested. The string needs to exactly match the chromosome string in the vcf/sav file. For example, '1' does not match 'chr1'
+* --minMAF Minimum minor allele frequency for markers to be tested
+* --minMAC 	Minimum minor allele count for markers to be tested. The higher threshold between minMAC and minMAF will be used
+* --maxMAFforGroupTest Maximum MAF for markers tested in group test
+* --GMMATmodelFile Path to the input file containing the glmm model, which is output from step 1
+* --varianceRatioFile Path to the input file containing the variance ratio, which is output from the step 1
+* --SAIGEOutputFile Path to the output file containing assoc test results
+* --numLinesOutput Number of sets to be output to the file each time
+* --groupFile Path to the file containing the group information for set-based tests. Each line is for one set of variants.
+* --sparseSigmaFile Path to the file containing the sparse Sigma output by step 1
+* --IsSingleVarinGroupTest Whether to perform single-variant assoc tests for genetic markers included in the set-based tests.
 
 
-For more detailed parameter list. You may run
+For detailed parameter list. You may run
 
 step2_SPAtests.R --help
 
@@ -290,7 +290,7 @@ step2_SPAtests.R \
         --vcfFileIndex=./input/genotype_10markers.vcf.gz.tbi \
         --vcfField=GT \
         --chrom=1 \
-	      --minMAF=0 \
+	--minMAF=0 \
         --minMAC=0.5 \
         --maxMAFforGroupTest=0.01       \
         --sampleFile=./input/samplelist.txt \
@@ -337,14 +337,14 @@ less -S ./output/example_binary.SAIGE.gene.txt
 * The header of the output file:
  **Gene Pvalue Pvalue_cond Nmarker_MACCate_1 Nmarker_MACCate_2 Nmarker_MACCate_3 Nmarker_MACCate_4 Nmarker_MACCate_5 Nmarker_MACCate_6 Nmarker_MACCate_7 Nmarker_MACCate_8 markerIDs markerAFs Pvalue_Burden Pvalue_SKAT**
 
-  Gene : Gene name (as provided in the group file)
-  Pvalue: p-value of SKAT-O test
-  Pvalue_cond: conditional p-value of SKAT-O test (if --condition= is specified)
-  Nmarker_MACCate_n: number of markers in the gene falling in the nth MAC category (The MAC category is corresponding to the one used for the variance ratio estimation). For example, by default, Nmarker_MACCate_1 is the number of singletons
-  markerIDs: IDs for variants included in the test
-  markerAFs: allele frequencies for variants included in the test
-  Pvalue_Burden: p-value of Burden test
-  Pvalue_SKAT: p-value of SKAT test
+*   Gene : Gene name (as provided in the group file)
+*   Pvalue: p-value of SKAT-O test
+*   Pvalue_cond: conditional p-value of SKAT-O test (if --condition= is specified)
+*   Nmarker_MACCate_n: number of markers in the gene falling in the nth MAC category (The MAC category is corresponding to the one used for the variance ratio estimation). For example, by default, Nmarker_MACCate_1 is the number of singletons
+*   markerIDs: IDs for variants included in the test
+*   markerAFs: allele frequencies for variants included in the test
+*   Pvalue_Burden: p-value of Burden test
+*   Pvalue_SKAT: p-value of SKAT test
 
 
 2. A file with single-variant association test results for genetic variants included in the gene-based tests (if --IsSingleVarinGroupTest=TRUE)
