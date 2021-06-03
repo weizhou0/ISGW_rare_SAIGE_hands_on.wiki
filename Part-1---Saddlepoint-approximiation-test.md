@@ -67,6 +67,7 @@ The output results contains the p values with (`p.value`) and without (`p.value.
 	dev.off()
 
 Example output:
+![QQ plots for Example 1](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/QQplots_workshop_SPAtest1.png)
 
 Notice that both results in calibrated QQ plots.
 
@@ -82,6 +83,7 @@ Notice that both results in calibrated QQ plots.
 	dev.off()
 	
 Example output:
+![QQ plots for Example 2](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/QQplots_workshop_SPAtest2.png)
 
 Now, we see the inflation in score test when not using SPA adjustment. But SPA adjustment results in no inflation.
 ## Example 3: Extremely unbalanced phenotype (prevalence 1%) and low-frequency variants (MAF 5%)
@@ -95,5 +97,6 @@ Now, we see the inflation in score test when not using SPA adjustment. But SPA a
 		plot_qq(results$p.value,title="Score test with SPA")
 	dev.off()
 Example output:
+![QQ plots for Example 3](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/QQplots_workshop_SPAtest3.png)
 
 Play around with different prevalences and MAFs to see how they affect the type I error inflation in the Score test, and evaluate the performance of SPA test.
