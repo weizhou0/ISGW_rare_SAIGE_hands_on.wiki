@@ -1,0 +1,99 @@
+# SPA test on binary phenotypes
+
+In this section, we will go over how to run the Saddlepoint Approximation Test (SPA test) on binary phenotypes with unbalanced case-control ratios.
+
+
+# Set up the pre-requisites
+
+## Login to the workshop cluster and run R
+
+	ssh workshop.colorado.edu
+	R
+
+## Install and load the SPAtest package
+The SPAtest package is pre-installed in the workshop cluster. You can also install it on your local machine using:
+
+	install.packages("SPAtest")
+Load the SPAtest package:
+
+	library("SPAtest",lib.loc="/home/rounak/R_Packages")
+	#Remove the 'lib.loc' argument if you have manually installed the SPAtest package
+
+## Functions to generate the data and generate QQ plots
+
+Function to generate the genotypes and phenotypes under no association:
+
+	generate_data_null<-function(nSamples=1000,nSNPs=10000,prevalence,MAF)
+	{
+		genos<-matrix(rbinom(nSamples*nSNPs,2,MAF),nSNPs,nSamples)
+
+		#Simulate a binary covariate (eg. sex), and a continuous covariate (eg. BMI)
+		X1<-rbinom(nSamples,1,0.5)	#Binary covariate with 0.5 success probability.
+		X2<-rnorm(nSamples,0,1)		#Continuous covariate with mean=0 and SD=1.
+		cov<-cbind(X1-mean(X1),X2-mean(X2))		#Centering covariates for convenience
+
+		lin.comp<-log(prevalence/(1-prevalence))+cov%*%c(0.5,0.5)
+		mu<-exp(lin.comp)/(1+exp(lin.comp))	
+		pheno<-rbinom(nSamples,1,mu)
+		return(list(pheno=pheno,genos=genos,cov=cov))
+	}
+Function to generate the QQ plots:
+
+	plot_qq<-function(pval,title)
+	{
+		pval.ord<-pval[order(pval)]
+		p.unif<-(1:length(pval))/length(pval)
+		plot(-log10(p.unif),-log10(pval.ord),xlab="-log10(Expected p-values)",ylab="-log10(Observed p-values)",main=title,pch=16)
+		abline(a=0,b=1)
+	}
+
+
+# Generate data and run SPA test
+
+## Example 1: First, generate a balanced (prevalence 50%) phenotype, and common variants (MAF 10%):
+
+	set.seed(1)
+	data<-generate_data_null(prevalence=0.5,MAF=0.1)
+Run SPA test:
+
+	results<-ScoreTest_SPA(genos=data$genos,pheno=data$pheno,cov=data$cov)
+
+The output results contains the p values with (`p.value`) and without (`p.value.NA`) SPA adjustment. Now, we generate QQ plots for Score tests with and without SPA:
+
+	png("QQplots_workshop_SPAtest1.png",height=800,width=1200,pointsize=25)
+		par(mfrow=c(1,2))
+		plot_qq(results$p.value.NA,title="Score test without SPA")
+		plot_qq(results$p.value,title="Score test with SPA")
+	dev.off()
+
+Example output:
+
+Notice that both results in calibrated QQ plots.
+
+## Example 2: Now, try a moderately unbalanced phenotype (prevalence 5%), and low-frequency variants (MAF 1%)
+	set.seed(1)
+	data<-generate_data_null(prevalence=0.05,MAF=0.01)
+	results<-ScoreTest_SPA(genos=data$genos,pheno=data$pheno,cov=data$cov)
+
+	png("QQplots_workshop_SPAtest2.png",height=800,width=1200,pointsize=25)
+		par(mfrow=c(1,2))
+		plot_qq(results$p.value.NA,title="Score test without SPA")
+		plot_qq(results$p.value,title="Score test with SPA")
+	dev.off()
+	
+Example output:
+
+Now, we see the inflation in score test when not using SPA adjustment. But SPA adjustment results in no inflation.
+## Example 3: Extremely unbalanced phenotype (prevalence 1%) and low-frequency variants (MAF 5%)
+	set.seed(1)
+	data<-generate_data_null(prevalence=0.01,MAF=0.05)
+	results<-ScoreTest_SPA(genos=data$genos,pheno=data$pheno,cov=data$cov)
+
+	png("QQplots_workshop_SPAtest3.png",height=800,width=1200,pointsize=25)
+		par(mfrow=c(1,2))
+		plot_qq(results$p.value.NA,title="Score test without SPA")
+		plot_qq(results$p.value,title="Score test with SPA")
+	dev.off()
+Example output:
+
+Play around with different prevalences and MAFs to see how they affect the type I error inflation in the Score test, and evaluate the performance of SPA test.
