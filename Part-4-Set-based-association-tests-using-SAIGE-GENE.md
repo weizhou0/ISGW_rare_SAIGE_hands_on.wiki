@@ -1,5 +1,5 @@
 ## Running SAIGE-GENE for set-based association tests
-![2 steps in SAIGE-GENE](./SAIGE-GENE_outline.png)
+![2 steps in SAIGE-GENE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE-GENE_outline.png)
 ### Step 0: creating a sparse GRM
 Note: This step is only needed for region- and gene-based tests (SAIGE-GENE) <br/> The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it.
 
@@ -36,7 +36,7 @@ SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix 
 
 The screen output ends with the following text if the job above has been run successfully
 
-![screen output](./ScreenShot_Step0_SAIGEGENE.png)
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step0_SAIGEGENE.png)
 
 
 ### Step 1: fitting the null logistic/linear mixed model
@@ -99,7 +99,7 @@ step1_fitNULLGLMM.R --help
 
 
 The screen output ends with the following text if the job above has been run successfully
-![screen output](./ScreenShot_Step1_SAIGEGENE.png)
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGEGENE.png)
 
 
 <!--
@@ -226,7 +226,7 @@ index file:  ./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz.csi
 less -S ./input/seedNumLow_1_seedNumHigh_200.grp.file
 #press q to quit the file view
 ```
-![group file](./groupFile.png)
+![group file](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/groupFile.png)
 
   Each line is for one gene/set of variants. The first element is for gene/set name.
   The rest of the line is for variant ids included in this gene/set. For vcf/sav, the genetic marker ids are in the format chr:pos_ref/alt. For bgen, the genetic marker ids should match the ids in the bgen file. Each element in the line is separated by tab. <br/>
@@ -279,7 +279,7 @@ step2_SPAtests.R --help
 
 The screen output ends with the following text if the job above has been run successfully
 
-![screen output](./ScreenShot_Step2_SAIGEGENE.png)
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step2_SAIGEGENE.png)
 
 
 
