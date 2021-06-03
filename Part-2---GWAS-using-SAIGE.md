@@ -55,15 +55,15 @@ step1_fitNULLGLMM.R     \
         --IsOverwriteVarianceRatioFile=TRUE \
         --nThreads=1
 ```
---plinkFile Path to plink file for creating the genetic relationship matrix (GRM)
---phenoFile Path to the phenotype file
---phenoCol Column name for phenotype to be tested in the phenotype file
---covarColList List of covariates (comma separated), matching column names in the phenotype file
---sampleIDColinphenoFile Column name of sample IDs in the phenotype file
---traitType binary/quantitative
---outputPrefix Path and prefix of the output files
---IsOverwriteVarianceRatioFile Whether to overwrite the variance ratio file if the file already exist
---nThreads number of CPUs to be used for Step 1. **Note:** the computation time linearly decreases as the nThreads increases
+* --plinkFile Path to plink file for creating the genetic relationship matrix (GRM)
+* --phenoFile Path to the phenotype file
+* --phenoCol Column name for phenotype to be tested in the phenotype file
+* --covarColList List of covariates (comma separated), matching column names in the phenotype file
+* --sampleIDColinphenoFile Column name of sample IDs in the phenotype file
+* --traitType binary/quantitative
+* --outputPrefix Path and prefix of the output files
+* --IsOverwriteVarianceRatioFile Whether to overwrite the variance ratio file if the file already exist
+* --nThreads number of CPUs to be used for Step 1. **Note:** the computation time linearly decreases as the nThreads increases
 
 For more detailed parameter list. You may run
 
@@ -241,17 +241,17 @@ step2_SPAtests.R \
   --numLinesOutput=1000 \
   --IsOutputAFinCaseCtrl=TRUE
 ```
---bgenFile Path to bgen file.
---bgenFileIndex Path to the .bgi file (index of the bgen file)
---sampleFile Path to the file that contains one column for IDs of samples in the dosage file
---chrom chromosome of the markers in bgen. **Note** only one chromosome can be tested in each job.
---minMAF Minimum minor allele frequency for markers to be tested
---minMAC Minimum minor allele count for markers to be tested
---GMMATmodelFile Path to the input file containing the glmm model, which is output from step 1
---varianceRatioFile Path to the input file containing the variance ratio, which is output from the step 1
---SAIGEOutputFile Path to the output file containing assoc test results
---numLinesOutput Number of markers to be output to the file each time
---IsOutputAFinCaseCtrl whether to output allele frequency in cases and controls for binary traits
+* --bgenFile Path to bgen file.
+* --bgenFileIndex Path to the .bgi file (index of the bgen file)
+* --sampleFile Path to the file that contains one column for IDs of samples in the dosage file
+* --chrom chromosome of the markers in bgen. **Note** only one chromosome can be tested in each job.
+* --minMAF Minimum minor allele frequency for markers to be tested
+* --minMAC Minimum minor allele count for markers to be tested
+* --GMMATmodelFile Path to the input file containing the glmm model, which is output from step 1
+* --varianceRatioFile Path to the input file containing the variance ratio, which is output from the step 1
+* --SAIGEOutputFile Path to the output file containing assoc test results
+* --numLinesOutput Number of markers to be output to the file each time
+* --IsOutputAFinCaseCtrl whether to output allele frequency in cases and controls for binary traits
 
 For more detailed parameter list. You may run
 
@@ -270,31 +270,31 @@ A file with association test results
 head ./output/example_binary.SAIGE.bgen.txt
 ```
 NOTE:
-* Association results are with regard to Allele2.
-* For binary traits, the header of the output file:
+> Association results are with regard to Allele2.
+> For binary traits, the header of the output file:
 
 **CHR POS rsID SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 imputationInfo N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar**
 
-CHR: chromosome
-POS: genome position
-rsID: rs ID for variant (only output for bgen input)
-SNPID: variant ID
-Allele1: allele 1
-Allele2: allele 2
-AC_Allele2: allele count of allele 2
-AF_Allele2: allele frequency of allele 2
-imputationInfo: imputation info. If not in dosage/genotype input file, will output 1
-N: sample size
-BETA: effect size of allele 2
-SE: standard error of BETA
-Tstat: score statistic of allele 2
-p.value: p value (with SPA applied for binary traits)
-p.value.NA: p value when SPA is not applied (only for binary traits)
-Is.SPA.converge: whether SPA is converged or not (only for binary traits)
-varT: estimated variance of score statistic with sample relatedness incorporated
-varTstar: variance of score statistic without sample relatedness incorporated
-AF.Cases: allele frequency of allele 2 in cases (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
-AF.Controls: allele frequency of allele 2 in controls (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
+* CHR: chromosome
+* POS: genome position
+* rsID: rs ID for variant (only output for bgen input)
+* SNPID: variant ID
+* Allele1: allele 1
+* Allele2: allele 2
+* AC_Allele2: allele count of allele 2
+* AF_Allele2: allele frequency of allele 2
+* imputationInfo: imputation info. If not in dosage/genotype input file, will output 1
+* N: sample size
+* BETA: effect size of allele 2
+* SE: standard error of BETA
+* Tstat: score statistic of allele 2
+* p.value: p value (with SPA applied for binary traits)
+* p.value.NA: p value when SPA is not applied (only for binary traits)
+* Is.SPA.converge: whether SPA is converged or not (only for binary traits)
+* varT: estimated variance of score statistic with sample relatedness incorporated
+* varTstar: variance of score statistic without sample relatedness incorporated
+* AF.Cases: allele frequency of allele 2 in cases (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
+* AF.Controls: allele frequency of allele 2 in controls (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
 
 
 <!--
