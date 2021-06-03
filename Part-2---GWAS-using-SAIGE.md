@@ -13,10 +13,7 @@ singularity run /usr/local/lib/singularity/saige.sif
 
 ## Running SAIGE for single variant association tests
 ### SAIGE
-![2 steps in SAIGE](./SAIGE_outline.png)
-## SAIGE has two steps
-![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
-
+![2 steps in SAIGE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE_outline.png)
 
 ### Step 1: fitting the null logistic/linear mixed model
 * For **binary traits**, a null logistic mixed model will be fitted (*--traitType=binary*).  <br/>
@@ -38,7 +35,7 @@ Note: Current version of SAIGE does not support categorical covariates that have
 #To take a look at the file
 head./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt
 ```
-![2 steps in SAIGE](./pheno_head.png)
+![2 steps in SAIGE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/pheno_head.png)
 
 
 ##### Check the help info for step 1:
@@ -74,7 +71,7 @@ step1_fitNULLGLMM.R --help
 
 
 The screen output ends with the following text if the job above has been run successfully
-![screen output](./ScreenShot_Step1_SAIGE_log.png)
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGE_log.png)
 
 
 ##### Fit the null linear mixed model for quantitative traits (*--traitType=quantitative*):
@@ -106,7 +103,7 @@ q() #quit R
 n
 ```
 
-![2 steps in SAIGE-GENE](./SAIGE-step1-output.png)
+![2 steps in SAIGE-GENE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE-step1-output.png)
 -->
 
 2. variance ratio file(**input for step 2**) <br/>
@@ -263,7 +260,7 @@ step2_SPAtests.R --help
 
 The screen output ends with the following text if the job above has been run successfully
 **numPassMarker: 4950** indicates that 4950 markers that pass the filtering (--minMAF, --minMAC) have been tested  <br/>
-![screen output](./ScreenShot_Step2_SAIGE_log.png)
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step2_SAIGE_log.png)
 
 
 ##### Output file
