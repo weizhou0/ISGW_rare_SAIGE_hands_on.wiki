@@ -1,3 +1,23 @@
+Table of Contents
+=================
+
+* [Get Ready](#get-ready)
+* [Running SAIGE-GENE for set-based association tests](#running-saige-gene-for-set-based-association-tests)
+   * [Step 0: creating a sparse GRM](#step-0-creating-a-sparse-grm)
+      * [Input file](#input-file)
+      * [Output files](#output-files)
+   * [Step 1: fitting the null logistic/linear mixed model](#step-1-fitting-the-null-logisticlinear-mixed-model)
+      * [Input files](#input-files)
+      * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>) and then estimate the categorical variance ratio:](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary-and-then-estimate-the-categorical-variance-ratio)
+      * [Output files](#output-files-1)
+      * [Additional Note and useful parameters](#additional-note-and-useful-parameters)
+   * [Step 2: performing the set-based association tests](#step-2-performing-the-set-based-association-tests)
+      * [Input files](#input-files-1)
+      * [Perform set-based association tests](#perform-set-based-association-tests)
+      * [Output files](#output-files-2)
+      * [Notes and other useful options for SAIGE-GENE](#notes-and-other-useful-options-for-saige-gene)
+
+
 
 # Get Ready
 1. Login to the workshop cluster workshop.colorado.edu
