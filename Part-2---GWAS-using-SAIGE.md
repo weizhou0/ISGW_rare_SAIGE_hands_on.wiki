@@ -300,7 +300,7 @@ NOTE:
 
 The output results contain the p values with (p.value) and without (p.value.NA) SPA adjustment. Now, we generate QQ plots for Score tests with and without SPA. 
 
-**Please open the Rstudio page.** 
+**Please go to https://workshop.colorado.edu/rstudio and login with the same username and password to open the Rstudio page.** 
 
 ```
 #read in the output file. Please change the path if the extdata folder is not in your home directory on the cluster 
