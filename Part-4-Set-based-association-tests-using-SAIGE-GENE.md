@@ -1,6 +1,23 @@
-## Running SAIGE-GENE for set-based association tests
+
+# Get Ready
+1. Login to the workshop cluster workshop.colorado.edu
+2. Copy the example data folder to your directory and go to the folder extdata
+```
+cp -r /home/weiz/extdata ./
+cd extdata
+```
+3. Run the following command to call the singularity container of SAIGE/SAIGE-GENE.
+```
+singularity run /usr/local/lib/singularity/saige.sif
+```
+![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/Singularity.png)
+
+After this session is done, type *exit* to quit the singularity
+
+# Running SAIGE-GENE for set-based association tests
 ![2 steps in SAIGE-GENE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE-GENE_outline.png)
-### Step 0: creating a sparse GRM
+
+## Step 0: creating a sparse GRM
 Note: This step is only needed for region- and gene-based tests (SAIGE-GENE) <br/> The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it.
 
 ```
@@ -15,7 +32,7 @@ createSparseGRM.R	\
 	--relatednessCutoff=0.125
 ```
 
-##### Input file
+### Input file
 
 Genotype file for constructing the genetic relationship matrix  <br/>
 SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix is the same one for .bed, .bim. and .fam
@@ -24,7 +41,7 @@ SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix 
   ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.bim
   ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.fam
 
-##### Output files
+### Output files
 1. a file storing the sparse GRM
   ./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx
 
@@ -39,9 +56,9 @@ The screen output ends with the following text if the job above has been run suc
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step0_SAIGEGENE.png)
 
 
-### Step 1: fitting the null logistic/linear mixed model
+## Step 1: fitting the null logistic/linear mixed model
 
-##### Input files
+### Input files
 
 **same as step 1 for single-variant assoc tests and step 0 above** <br/>
 1. Genotype file for constructing the genetic relationship matrix in the plink format <br/>
@@ -58,7 +75,7 @@ The screen output ends with the following text if the job above has been run suc
 4. a file storing IDs of the samples in the sparse GRM <br/>
 ./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 
-##### Fit the null logistic mixed model for binary traits (*--traitType=binary*) and then estimate the categorical variance ratio:
+### Fit the null logistic mixed model for binary traits (*--traitType=binary*) and then estimate the categorical variance ratio:
 
 ```
 step1_fitNULLGLMM.R     \
@@ -125,7 +142,7 @@ step1_fitNULLGLMM.R     \
 ```
 -->
 
-##### Output files
+### Output files
 **same as the step 1 output by SAIGE for single-variant association tests** <br/>
 
 
@@ -150,7 +167,7 @@ step1_fitNULLGLMM.R     \
   NOTE: the file contains the sparse Sigma matrix, which is NOT the same as the sparse GRM. The sparse Sigma matrix is computed based on the sparse GRM and the results of step 1, so it is phenotyp-specific.
 
 
-##### Additional Note and useful parameters
+### Additional Note and useful parameters
 
 * IsSparseKin=TRUE must be specified for SAIGE-GENE
 * The step 1 model result from the single-variant assoc test can be re-used, except that for gene-based tests, variance ratios for multiple MAC categories and a sparse GRM need to be used (IsSparseKin=TRUE).
@@ -173,9 +190,9 @@ corresponding to
 
 
 
-### Step 2: performing the set-based association tests
+## Step 2: performing the set-based association tests
 
-##### Input files
+### Input files
 * same as [step 1 input by SAIGE for single-variant association tests
 
 1. Dosage/genotype file containing dosages or gentoypes of markers to test <br/>
@@ -236,7 +253,7 @@ less -S ./input/seedNumLow_1_seedNumHigh_200.grp.file
 ./output/example_binary_cate.varianceRatio.txt.varianceRatio.txt_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseSigma.mtx
 
 
-#### Perform set-based association tests
+### Perform set-based association tests
 
 ```
 step2_SPAtests.R \
@@ -326,7 +343,7 @@ step2_SPAtests.R \
 -->
 
 
-##### Output files
+### Output files
 1. A file with region- or gene-based association test results
 ```
 less -S ./output/example_binary.SAIGE.gene.txt
@@ -335,11 +352,10 @@ less -S ./output/example_binary.SAIGE.gene.txt
 
 
 * The header of the output file:
- **Gene Pvalue Pvalue_cond Nmarker_MACCate_1 Nmarker_MACCate_2 Nmarker_MACCate_3 Nmarker_MACCate_4 Nmarker_MACCate_5 Nmarker_MACCate_6 Nmarker_MACCate_7 Nmarker_MACCate_8 markerIDs markerAFs Pvalue_Burden Pvalue_SKAT**
+ **Gene Pvalue Nmarker_MACCate_1 Nmarker_MACCate_2 Nmarker_MACCate_3 Nmarker_MACCate_4 Nmarker_MACCate_5 Nmarker_MACCate_6 Nmarker_MACCate_7 Nmarker_MACCate_8 markerIDs markerAFs Pvalue_Burden Pvalue_SKAT**
 
 *   Gene : Gene name (as provided in the group file)
-*   Pvalue: p-value of SKAT-O test
-*   Pvalue_cond: conditional p-value of SKAT-O test (if --condition= is specified)
+***   Pvalue: p-value of SKAT-O test**
 *   Nmarker_MACCate_n: number of markers in the gene falling in the nth MAC category (The MAC category is corresponding to the one used for the variance ratio estimation). For example, by default, Nmarker_MACCate_1 is the number of singletons
 *   markerIDs: IDs for variants included in the test
 *   markerAFs: allele frequencies for variants included in the test
@@ -355,7 +371,7 @@ less -S ./output/example_binary.SAIGE.gene.txt_single
 Same as the output by SAIGE for single-variant association tests
 
 
-#### Notes and other useful options for SAIGE-GENE
+### Notes and other useful options for SAIGE-GENE
 1. The computation will be ~5 times slower using VCF input than using BGEN and SAV input.
 
 2.  IsSingleVarinGroupTest=TRUE is to perform single-variant association tests as well for markers included in the gene-based tests
