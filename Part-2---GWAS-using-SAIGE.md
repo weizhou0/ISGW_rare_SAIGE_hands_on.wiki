@@ -7,7 +7,6 @@ Table of Contents
    * [Step 1: fitting the null logistic/linear mixed model](#step-1-fitting-the-null-logisticlinear-mixed-model)
       * [Input files](#input-files)
       * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>):](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary)
-      * [Fit the null linear mixed model for quantitative traits (<em>--traitType=quantitative</em>):](#fit-the-null-linear-mixed-model-for-quantitative-traits---traittypequantitative)
       * [Output files](#output-files)
    * [Step 2: performing single-variant association tests](#step-2-performing-single-variant-association-tests)
       * [Input files](#input-files-1)
@@ -91,11 +90,7 @@ step1_fitNULLGLMM.R --help
 The screen output ends with the following text if the job above has been run successfully
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGE_log.png)
 
-
-### Fit the null linear mixed model for quantitative traits (*--traitType=quantitative*):
-
-For Quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE *--invNormalize=TRUE* and *--traitType=quantitative*
-
+Note for Quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE *--invNormalize=TRUE* and *--traitType=quantitative*
 
 ### Output files
 
@@ -135,6 +130,7 @@ less -S ./output/example_binary.varianceRatio.txt
 
 3. association result file for the subset of randomly selected markers for estimate the variance ratio (temp file, won't be used next) <br/>
 ./output/example_quantitative_30markers.SAIGE.results.txt
+
 
 <!--
 ```
