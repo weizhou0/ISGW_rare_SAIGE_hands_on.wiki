@@ -1,3 +1,6 @@
+In this tutorial, we will perform set-based association tests using SAIGE-GENE, which is implemented in the SAIGE library. 
+All commands will be run on the workshop cluster. 
+
 Table of Contents
 =================
 
