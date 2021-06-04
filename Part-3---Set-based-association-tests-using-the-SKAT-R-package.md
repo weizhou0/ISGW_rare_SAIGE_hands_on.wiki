@@ -1,18 +1,15 @@
 This tutorial will help people get familiar with R package SKAT and
 learn how to run rare variant association tests with SKAT.
 
-1. load the package and data
-============================
+# 1. load the package and data
 
 The user needs to open R first (Just type R in the colorado terminal).
 
-Option (1): We already pre-installed SKAT in colorado cluster, you can call the library by the following command.
------------------------------------------------------------------------------------------------------------------
+## Option (1): We already pre-installed SKAT in colorado cluster, you can call the library by the following command.
 
     library(SKAT,lib.loc="/home/zhangchen/R/x86_64-pc-linux-gnu-library/4.0") ##call SKAT from pre-installed location 
 
-Option (2): Alternatively, you can install and call SKAT package in your local library by the following command
----------------------------------------------------------------------------------------------------------------
+## Option (2): Alternatively, you can install and call SKAT package in your local library by the following command
 
     install.packages("SKAT")  ## install SKAT
 
@@ -26,8 +23,8 @@ Option (2): Alternatively, you can install and call SKAT package in your local l
 
     ## Warning: package 'SPAtest' was built under R version 4.0.3
 
-load the data
--------------
+## load the data
+
 
 Within SKAT package, an example dataset (SKAT.example) has a genotype
 matrix (Z) of 2000 individuals and 67 SNPs, vectors of continuous (y.c)
@@ -72,8 +69,7 @@ gender, first four principal components as covariates.
     ## [5,]    0  1.41987233
     ## [6,]    0 -0.09952507
 
-2. run SKAT model with a continuous trait
-=========================================
+# 2. run SKAT model with a continuous trait
 
 To test for associations, SKAT Null Model function should be used in
 prior to run SKAT to estimate parameters under the null model of no
@@ -102,11 +98,11 @@ r.corr=0).
 
     ## [1] 0.01507979
 
-3. run SKAT model with a binary trait
-=====================================
+# 3. run SKAT model with a binary trait
 
-SKATBinary function
--------------------
+
+## SKATBinary function
+
 
 Similarly to continuous trait, SKAT Null Model function should be used
 in prior. We can also get SKAT, burden and SKAT-O p-values through the
@@ -127,13 +123,12 @@ function SKATBinary.
 
     ## [1] 0.06095529
 
-SKATBinary\_Robust function
----------------------------
+## SKATBinary\_Robust function
 
-We have recently developed more scalable and accurate method for binary
+We have recently developed a more scalable and accurate method for binary
 traits, which is implemented in SKATBinary\_Robust function. This method
 utilizes saddlepoint approximation and efficient resampling to address
-the inflation of type I erro rates when the case control ratio is
+the inflation of type I error rates when the case control ratio is
 unbalanced. SKATBinary\_Robust is superior to SKATBinary in all
 circumstances. Detailed description of these methods can be found in the
 following reference:
