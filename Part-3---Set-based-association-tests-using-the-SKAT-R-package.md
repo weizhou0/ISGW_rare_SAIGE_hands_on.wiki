@@ -1,5 +1,7 @@
 This tutorial will help people get familiar with R package SKAT and
-learn how to run rare variant association tests with SKAT.
+learn how to run rare variant association tests with SKAT.<br/>
+We will run all commands using Rstudio. 
+
 
 
 Table of Contents
