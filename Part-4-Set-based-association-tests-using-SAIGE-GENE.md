@@ -74,7 +74,7 @@ SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix 
   ./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 
 
-The screen output ends with the following text if the job above has been run successfully
+**The screen output ends with the following text if the job above has been run successfully**
 
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step0_SAIGEGENE.png)
 
@@ -137,7 +137,7 @@ For more detailed parameter list. You may run
 step1_fitNULLGLMM.R --help
 
 
-The screen output ends with the following text if the job above has been run successfully
+**The screen output ends with the following text if the job above has been run successfully**
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGEGENE.png)
 
 
@@ -294,7 +294,7 @@ For detailed parameter list. You may run
 step2_SPAtests.R --help
 
 
-The screen output ends with the following text if the job above has been run successfully
+**The screen output ends with the following text if the job above has been run successfully**
 
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step2_SAIGEGENE.png)
 
