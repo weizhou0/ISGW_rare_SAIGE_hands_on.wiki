@@ -320,9 +320,7 @@ plot_qq(data$p.value.NA,title="SAIGE without SPA")
 plot_qq(data$p.value,title="SAIGE with SPA")
 ```
 
-
-
-
+![QQ plot](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE_QQ.png)
 
 
 <!--
