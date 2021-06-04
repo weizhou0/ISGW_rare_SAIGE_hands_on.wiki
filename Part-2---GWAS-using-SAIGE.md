@@ -316,8 +316,8 @@ plot_qq<-function(pval,title)
 }
 
 par(mfrow=c(1,2))
-plot_qq(data$p.value.NA,title="Score test without SPA")
-plot_qq(data$p.value,title="Score test with SPA")
+plot_qq(data$p.value.NA,title="SAIGE without SPA")
+plot_qq(data$p.value,title="SAIGE with SPA")
 ```
 
 
