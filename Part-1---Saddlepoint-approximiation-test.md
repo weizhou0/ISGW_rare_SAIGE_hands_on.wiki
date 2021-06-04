@@ -13,7 +13,7 @@ Copy and paste the provided commands in the Rstudio console and check the output
 
 The SPAtest package is pre-installed in the workshop cluster. You can also install it on your local machine using:
 
-	install.packages("SPAtest")
+install.packages("SPAtest")
 
 Load the SPAtest package:
 
