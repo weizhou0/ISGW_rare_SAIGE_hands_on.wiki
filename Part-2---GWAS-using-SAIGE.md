@@ -298,6 +298,31 @@ NOTE:
 
 ## Generate QQ plots for association p-values 
 
+The output results contain the p values with (p.value) and without (p.value.NA) SPA adjustment. Now, we generate QQ plots for Score tests with and without SPA. 
+
+**Please open the Rstudio page.** 
+
+```
+#read in the output file. Please change the path if the extdata folder is not in your home directory on the cluster 
+data = read.table("~/extdata/output/example_binary.SAIGE.bgen.txt", header=T)
+
+#function to generate a QQ plot
+plot_qq<-function(pval,title)
+{
+	pval.ord<-pval[order(pval)]
+	p.unif<-(1:length(pval))/length(pval)
+	plot(-log10(p.unif),-log10(pval.ord),xlab="-log10(Expected p-values)",ylab="-log10(Observed p-values)",main=title,pch=16)
+	abline(a=0,b=1)
+}
+
+par(mfrow=c(1,2))
+plot_qq(data$p.value.NA,title="Score test without SPA")
+plot_qq(data$p.value,title="Score test with SPA")
+```
+
+
+
+
 
 
 <!--
