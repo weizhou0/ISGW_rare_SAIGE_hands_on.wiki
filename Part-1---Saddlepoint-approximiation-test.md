@@ -22,7 +22,7 @@ In this section, we will go over how to run the Saddlepoint Approximation Test (
 
 ## Go to https://workshop.colorado.edu/rstudio and login with the same username and password
 
-Copy and paste the provided commands in the Rstudio console and check the output plots in the Rstudio plot panel on the right
+In this section, we will copy and paste the provided commands to the Rstudio console and check the output plots in the Rstudio plot panel on the right
 
 ## Install and load the SPAtest package
 
