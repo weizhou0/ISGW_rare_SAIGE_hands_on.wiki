@@ -91,10 +91,9 @@ The screen output ends with the following text if the job above has been run suc
 
 
 **output by step 0**
+
 3. a file storing the sparse GRM  <br/>
 ./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx
-
-  *The sparse GRM file can be opened using the *readMM* function in the R library *Matrix**
 
 4. a file storing IDs of the samples in the sparse GRM <br/>
 ./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
@@ -191,29 +190,7 @@ step1_fitNULLGLMM.R     \
   NOTE: the file contains the sparse Sigma matrix, which is NOT the same as the sparse GRM. The sparse Sigma matrix is computed based on the sparse GRM and the results of step 1, so it is phenotyp-specific.
 
 
-### Additional Note and useful parameters
-
-* IsSparseKin=TRUE must be specified for SAIGE-GENE
-* The step 1 model result from the single-variant assoc test can be re-used, except that for gene-based tests, variance ratios for multiple MAC categories and a sparse GRM need to be used (IsSparseKin=TRUE).
-* with IsSparseKin=TRUE, no sparseGRMFile and sparseGRMSampleIDFile are specified (step 0 has not been done beforehand), a sparse GRM will be created based on the relatednessCutoff in this step.
-* with IsSparseKin=TRUE, sparseGRMFile and sparseGRMSampleIDFile can be used to specify a pre-calcuated sparse GRM and the sample ids for the sparse GRM (output from step 0). Tested samples would be a subset of samples in the pre-calcuated GRM.
-* To activate the variance ratio estimation based multiple MAC categories, --isCateVarianceRatio=TRUE
-* cateVarRatioMinMACVecExclude and cateVarRatioMaxMACVecInclude are used to specify the MAC categories
-* by default
- --cateVarRatioMinMACVecExclude=0.5,1.5,2.5,3.5,4.5,5.5,10.5,20.5
- --cateVarRatioMaxMACVecInclude=1.5,2.5,3.5,4.5,5.5,10.5,20.5
-corresponding to
-  0.5 < MAC <=  1.5
-  1.5 < MAC <=  2.5
-  2.5 < MAC <=  3.5
-  3.5 < MAC <=  4.5
-  4.5 < MAC <=  5.5
-  5.5 < MAC <=  10.5
-  10.5 < MAC <=  20.5
-  20.5 < MAC
-
-
-
+#
 ## Step 2: performing the set-based association tests
 
 ### Input files
@@ -396,23 +373,39 @@ Same as the output by SAIGE for single-variant association tests
 
 
 ### Notes and other useful options for SAIGE-GENE
-1. The computation will be ~5 times slower using VCF input than using BGEN and SAV input.
 
-2.  IsSingleVarinGroupTest=TRUE is to perform single-variant association tests as well for markers included in the gene-based tests
+#### Step 1
+* IsSparseKin=TRUE must be specified for SAIGE-GENE
+* The step 1 model result from the single-variant assoc test can be re-used, except that for gene-based tests, variance ratios for multiple MAC categories and a sparse GRM need to be used (IsSparseKin=TRUE).
+* with IsSparseKin=TRUE, no sparseGRMFile and sparseGRMSampleIDFile are specified (step 0 has not been done beforehand), a sparse GRM will be created based on the relatednessCutoff in this step.
+* with IsSparseKin=TRUE, sparseGRMFile and sparseGRMSampleIDFile can be used to specify a pre-calcuated sparse GRM and the sample ids for the sparse GRM (output from step 0). Tested samples would be a subset of samples in the pre-calcuated GRM.
+* To activate the variance ratio estimation based multiple MAC categories, --isCateVarianceRatio=TRUE
+* cateVarRatioMinMACVecExclude and cateVarRatioMaxMACVecInclude are used to specify the MAC categories
+* by default
+ --cateVarRatioMinMACVecExclude=0.5,1.5,2.5,3.5,4.5,5.5,10.5,20.5
+ --cateVarRatioMaxMACVecInclude=1.5,2.5,3.5,4.5,5.5,10.5,20.5
+corresponding to
+  0.5 < MAC <=  1.5
+  1.5 < MAC <=  2.5
+  2.5 < MAC <=  3.5
+  3.5 < MAC <=  4.5
+  4.5 < MAC <=  5.5
+  5.5 < MAC <=  10.5
+  10.5 < MAC <=  20.5
+  20.5 < MAC
 
 
-3. --maxMAFforGroupTest can be used to specify the maximum MAF of genetic variants to be included in each gene or varaint set
+#### Step 2
 
-4.  When only testing very rare variants, e.g. maxMAFforGroupTest=0.001 or maxMAFforGroupTest=0.0001, inflation has been oberved for SKAT and SKAT-O tests. Use --method_to_CollapseUltraRare=absence_or_presence
-can solve the inflation issue and also speed up Step 2, especially when analyzing sequencing data which contains thousands of very reare markers in each gene or variant set.
-
-5. Specify customized weights for markers in the gene- or region-based tests
+* The computation will be ~5 times slower using VCF input than using BGEN and SAV input.
+* IsSingleVarinGroupTest=TRUE is to perform single-variant association tests as well for markers included in the gene-based tests
+* --maxMAFforGroupTest can be used to specify the maximum MAF of genetic variants to be included in each gene or varaint set
+* When only testing very rare variants, e.g. maxMAFforGroupTest=0.001 or maxMAFforGroupTest=0.0001, inflation has been oberved for SKAT and SKAT-O tests. Use --method_to_CollapseUltraRare=absence_or_presence can solve the inflation issue and also speed up Step 2, especially when analyzing sequencing data which contains thousands of very reare markers in each gene or variant set.
+* Specify customized weights for markers in the gene- or region-based tests
 * weightsIncludeinGroupFile logical. Whether to specify customized weight for makers in gene- or region-based tests. If TRUE, weights are included in the group file. For vcf/sav, the genetic marker ids and weights are in the format chr:pos_ref/alt;weight. For bgen, the genetic marker ids should match the ids in the bgen filE, e.g. SNPID;weight. Each element in the line is seperated by tab. By default, FALSE
 * weights_for_G2_cond vector of float. weights for conditioning markers for gene- or region-based tests. The length equals to the number of conditioning markers, delimited by comma.
-
-6. Same as the single-variant association tests, conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
-
-7.  Note that the order of variants in the group file needs to be consistent to variants' order in the dosage file
+* Same as the single-variant association tests, conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
+* Note that the order of variants in the group file needs to be consistent to variants' order in the dosage file
 
 <!--
 
