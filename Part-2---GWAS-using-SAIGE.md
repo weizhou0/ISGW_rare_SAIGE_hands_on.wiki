@@ -6,7 +6,7 @@ Table of Contents
    * [SAIGE has two steps](#saige-has-two-steps)
    * [Step 1: fitting the null logistic/linear mixed model](#step-1-fitting-the-null-logisticlinear-mixed-model)
       * [Input files](#input-files)
-      * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>):](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary)
+      * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>)](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary)
       * [Output files](#output-files)
    * [Step 2: performing single-variant association tests](#step-2-performing-single-variant-association-tests)
       * [Input files](#input-files-1)
