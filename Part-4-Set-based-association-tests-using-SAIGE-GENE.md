@@ -8,7 +8,7 @@ Table of Contents
       * [Output files](#output-files)
    * [Step 1: fitting the null logistic/linear mixed model](#step-1-fitting-the-null-logisticlinear-mixed-model)
       * [Input files](#input-files)
-      * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>) and then estimate the categorical variance ratio:](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary-and-then-estimate-the-categorical-variance-ratio)
+      * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>) and then estimate the categorical variance ratio](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary-and-then-estimate-the-categorical-variance-ratio)
       * [Output files](#output-files-1)
       * [Additional Note and useful parameters](#additional-note-and-useful-parameters)
    * [Step 2: performing the set-based association tests](#step-2-performing-the-set-based-association-tests)
