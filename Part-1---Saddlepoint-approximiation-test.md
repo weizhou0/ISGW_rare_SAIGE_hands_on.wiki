@@ -1,3 +1,18 @@
+Table of Contents
+=================
+
+* [SPA test on binary phenotypes](#spa-test-on-binary-phenotypes)
+* [Set up the pre-requisites](#set-up-the-pre-requisites)
+   * [Go to <a href="https://workshop.colorado.edu/rstudio" rel="nofollow">https://workshop.colorado.edu/rstudio</a> and login with the same username and password](#go-to-httpsworkshopcoloradoedurstudio-and-login-with-the-same-username-and-password)
+   * [Install and load the SPAtest package](#install-and-load-the-spatest-package)
+   * [Functions to generate the data and generate QQ plots](#functions-to-generate-the-data-and-generate-qq-plots)
+* [Generate data and run SPA test](#generate-data-and-run-spa-test)
+   * [Example 1: First, generate a balanced (prevalence 50%) phenotype, and common variants (MAF 10%):](#example-1-first-generate-a-balanced-prevalence-50-phenotype-and-common-variants-maf-10)
+   * [Example 2: Now, try a moderately unbalanced phenotype (prevalence 5%), and low-frequency variants (MAF 1%)](#example-2-now-try-a-moderately-unbalanced-phenotype-prevalence-5-and-low-frequency-variants-maf-1)
+   * [Example 3: Extremely unbalanced phenotype (prevalence 1%) and low-frequency variants (MAF 5%)](#example-3-extremely-unbalanced-phenotype-prevalence-1-and-low-frequency-variants-maf-5)
+
+
+
 # SPA test on binary phenotypes
 
 In this section, we will go over how to run the Saddlepoint Approximation Test (SPA test) on binary phenotypes with unbalanced case-control ratios.
