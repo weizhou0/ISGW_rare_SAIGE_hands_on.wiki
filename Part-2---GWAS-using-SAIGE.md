@@ -10,7 +10,7 @@ cd extdata
 ```
 singularity run /usr/local/lib/singularity/saige.sif
 ```
-![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/singularity.png)
+![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/Singularity.png)
 
 
 ## Running SAIGE for single variant association tests
