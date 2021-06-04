@@ -355,7 +355,7 @@ less -S ./output/example_binary.SAIGE.gene.txt
  **Gene Pvalue Nmarker_MACCate_1 Nmarker_MACCate_2 Nmarker_MACCate_3 Nmarker_MACCate_4 Nmarker_MACCate_5 Nmarker_MACCate_6 Nmarker_MACCate_7 Nmarker_MACCate_8 markerIDs markerAFs Pvalue_Burden Pvalue_SKAT**
 
 *   Gene : Gene name (as provided in the group file)
-***   Pvalue: p-value of SKAT-O test**
+*   **Pvalue: p-value of SKAT-O test**
 *   Nmarker_MACCate_n: number of markers in the gene falling in the nth MAC category (The MAC category is corresponding to the one used for the variance ratio estimation). For example, by default, Nmarker_MACCate_1 is the number of singletons
 *   markerIDs: IDs for variants included in the test
 *   markerAFs: allele frequencies for variants included in the test
