@@ -5,15 +5,16 @@ In this section, we will go over how to run the Saddlepoint Approximation Test (
 
 # Set up the pre-requisites
 
-## Login to the workshop cluster and run R
+## Go to https://workshop.colorado.edu/rstudio and login with the same username and password
 
-	ssh workshop.colorado.edu
-	R
+Copy and paste the provided commands in the Rstudio console and check the output plots in the Rstudio plot panel on the right
 
 ## Install and load the SPAtest package
+
 The SPAtest package is pre-installed in the workshop cluster. You can also install it on your local machine using:
 
 	install.packages("SPAtest")
+
 Load the SPAtest package:
 
 	library("SPAtest",lib.loc="/home/rounak/R_Packages")
@@ -59,12 +60,15 @@ Run SPA test:
 	results<-ScoreTest_SPA(genos=data$genos,pheno=data$pheno,cov=data$cov)
 
 The output results contains the p values with (`p.value`) and without (`p.value.NA`) SPA adjustment. Now, we generate QQ plots for Score tests with and without SPA:
-
+<!--
 	png("QQplots_workshop_SPAtest1.png",height=800,width=1200,pointsize=25)
-		par(mfrow=c(1,2))
-		plot_qq(results$p.value.NA,title="Score test without SPA")
-		plot_qq(results$p.value,title="Score test with SPA")
+-->
+	par(mfrow=c(1,2))
+	plot_qq(results$p.value.NA,title="Score test without SPA")
+	plot_qq(results$p.value,title="Score test with SPA")
+<!--
 	dev.off()
+-->
 
 Example output:
 ![QQ plots for Example 1](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/QQplots_workshop_SPAtest1.png)
@@ -75,13 +79,15 @@ Notice that both results in calibrated QQ plots.
 	set.seed(1)
 	data<-generate_data_null(prevalence=0.05,MAF=0.01)
 	results<-ScoreTest_SPA(genos=data$genos,pheno=data$pheno,cov=data$cov)
-
+<!--
 	png("QQplots_workshop_SPAtest2.png",height=800,width=1200,pointsize=25)
-		par(mfrow=c(1,2))
-		plot_qq(results$p.value.NA,title="Score test without SPA")
-		plot_qq(results$p.value,title="Score test with SPA")
+-->
+	par(mfrow=c(1,2))
+	plot_qq(results$p.value.NA,title="Score test without SPA")
+	plot_qq(results$p.value,title="Score test with SPA")
+<!--
 	dev.off()
-	
+-->	
 Example output:
 ![QQ plots for Example 2](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/QQplots_workshop_SPAtest2.png)
 
@@ -90,13 +96,16 @@ Now, we see the inflation in score test when not using SPA adjustment. But SPA a
 	set.seed(1)
 	data<-generate_data_null(prevalence=0.01,MAF=0.05)
 	results<-ScoreTest_SPA(genos=data$genos,pheno=data$pheno,cov=data$cov)
-
+<!--
 	png("QQplots_workshop_SPAtest3.png",height=800,width=1200,pointsize=25)
-		par(mfrow=c(1,2))
-		plot_qq(results$p.value.NA,title="Score test without SPA")
-		plot_qq(results$p.value,title="Score test with SPA")
+-->
+	par(mfrow=c(1,2))
+	plot_qq(results$p.value.NA,title="Score test without SPA")
+	plot_qq(results$p.value,title="Score test with SPA")
+<!--
 	dev.off()
+-->
 Example output:
 ![QQ plots for Example 3](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/QQplots_workshop_SPAtest3.png)
 
-Play around with different prevalences and MAFs to see how they affect the type I error inflation in the Score test, and evaluate the performance of SPA test.
+You may play around with different prevalences and MAFs to see how they affect the type I error inflation in the Score test, and evaluate the performance of SPA test.
