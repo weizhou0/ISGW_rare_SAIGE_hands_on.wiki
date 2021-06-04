@@ -1,6 +1,28 @@
 This tutorial will help people get familiar with R package SKAT and
 learn how to run rare variant association tests with SKAT.
 
+
+Table of Contents
+=================
+
+* [Open Rstudio](#open-rstudio)
+   * [Go to <a href="https://workshop.colorado.edu/rstudio" rel="nofollow">https://workshop.colorado.edu/rstudio</a> and login with the same username and password](#go-to-httpsworkshopcoloradoedurstudio-and-login-with-the-same-username-and-password)
+* [1. load the package and data](#1-load-the-package-and-data)
+   * [Option (1): We already pre-installed SKAT in colorado cluster, you can call the library by the following command.](#option-1-we-already-pre-installed-skat-in-colorado-cluster-you-can-call-the-library-by-the-following-command)
+   * [Option (2): Alternatively, you can install and call SKAT package in your local library by the following command](#option-2-alternatively-you-can-install-and-call-skat-package-in-your-local-library-by-the-following-command)
+   * [load the data](#load-the-data)
+* [2. run SKAT model with a continuous trait](#2-run-skat-model-with-a-continuous-trait)
+* [3. run SKAT model with a binary trait](#3-run-skat-model-with-a-binary-trait)
+   * [SKATBinary function](#skatbinary-function)
+   * [SKATBinary_Robust function](#skatbinary_robust-function)
+
+
+# Open Rstudio
+
+## Go to https://workshop.colorado.edu/rstudio and login with the same username and password
+
+In this section, we will copy and paste the provided commands to the Rstudio console
+
 # 1. load the package and data
 
 The user needs to open R first (Just type R in the colorado terminal).
