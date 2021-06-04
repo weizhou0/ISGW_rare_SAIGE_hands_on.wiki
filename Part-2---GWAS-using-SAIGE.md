@@ -13,7 +13,7 @@ Table of Contents
       * [Perform single-variant association tests](#perform-single-variant-association-tests)
       * [Output file](#output-file)
    * [Generate QQ plots for association p-values](#generate-qq-plots-for-association-p-values)
-      * [Other useful options and notes](#other-useful-options-and-notes)
+   * [Other useful options and notes](#other-useful-options-and-notes)
       * [Useful options specifically for binary phenotypes](#useful-options-specifically-for-binary-phenotypes)
 
 # Get Ready
@@ -386,7 +386,7 @@ less -S ./output/example_binary_positive_signal.assoc.step2.txt
 * To drop samples with missing genotypes/dosages, --IsDropMissingDosages=TRUE, if FALSE, missing genotypes/dosages will be mean imputed.
 * sampleFile is used specify a file with sample IDs for BGEN file. Please **DO NOT** include a header in the file.
 SAIGE versions >= 0.38 do not need sampleFile if VCF files are used
-### Useful options specifically for binary phenotypes
+## Useful options specifically for binary phenotypes
 
 * --IsOutputAFinCaseCtrl=TRUE can be specified to output allele frequencies in cases and controls
 * --IsOutputNinCaseCtrl=TRUE can be specified to output sample sizes of cases and controls for each marker
