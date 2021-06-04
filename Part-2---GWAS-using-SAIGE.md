@@ -360,14 +360,7 @@ less -S ./output/example_binary_positive_signal.assoc.step2.txt
 ```
 -->
 
-The commands are the same for quantitative traits and binary traits. For binary traits, step 2 automatically applies the saddlepoint approximation to account for unbalanced case-control ratios.
-### Useful options specifically for binary phenotypes
-
-* --IsOutputAFinCaseCtrl=TRUE can be specified to output allele frequencies in cases and controls
-* --IsOutputNinCaseCtrl=TRUE can be specified to output sample sizes of cases and controls for each marker
-* --IsOutputHetHomCountsinCaseCtrl=TRUE can be specified to output heterozygous and homozygous counts in cases and controls
-
-##### Other useful options and notes
+### Other useful options and notes
 * --IsDropMissingDosages=TRUE to drop samples with missing genotypes/dosages instead of mean imputing
 * --condition = Genetic marker ids (**chr:pos_ref/alt for vcf/sav or marker id for bgen**) separated by comma, e.g.chr3:101651171_C/T,chr3:101651186_G/A, for conditional analysis.
 * --minMAC, --minMAF Minimum minor allele frequency and Minimum minor allele count for markers to be tested. The higher threshold between minMAC and minMAF will be used
@@ -381,4 +374,12 @@ The commands are the same for quantitative traits and binary traits. For binary 
 * To drop samples with missing genotypes/dosages, --IsDropMissingDosages=TRUE, if FALSE, missing genotypes/dosages will be mean imputed.
 * sampleFile is used specify a file with sample IDs for BGEN file. Please **DO NOT** include a header in the file.
 SAIGE versions >= 0.38 do not need sampleFile if VCF files are used
+### Useful options specifically for binary phenotypes
+
+* --IsOutputAFinCaseCtrl=TRUE can be specified to output allele frequencies in cases and controls
+* --IsOutputNinCaseCtrl=TRUE can be specified to output sample sizes of cases and controls for each marker
+* --IsOutputHetHomCountsinCaseCtrl=TRUE can be specified to output heterozygous and homozygous counts in cases and controls
+
+
+
 
