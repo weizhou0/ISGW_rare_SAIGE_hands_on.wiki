@@ -12,6 +12,7 @@ singularity run /usr/local/lib/singularity/saige.sif
 ```
 ![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/Singularity.png)
 
+After this session is done, type *exit* to quit the singularity
 
 ## Running SAIGE for single variant association tests
 ### SAIGE
