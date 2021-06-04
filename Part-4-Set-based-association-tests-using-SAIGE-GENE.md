@@ -12,16 +12,15 @@ Table of Contents
       * [Output files](#output-files)
    * [Step 1: fitting the null logistic/linear mixed model](#step-1-fitting-the-null-logisticlinear-mixed-model)
       * [Input files](#input-files)
-      * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>) and then estimate the categorical variance ratio](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary-and-then-estimate-the-categorical-variance-ratio)
+      * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>) and then estimate the categorical variance ratio:](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary-and-then-estimate-the-categorical-variance-ratio)
       * [Output files](#output-files-1)
-      * [Additional Note and useful parameters](#additional-note-and-useful-parameters)
    * [Step 2: performing the set-based association tests](#step-2-performing-the-set-based-association-tests)
       * [Input files](#input-files-1)
       * [Perform set-based association tests](#perform-set-based-association-tests)
       * [Output files](#output-files-2)
-      * [Notes and other useful options for SAIGE-GENE](#notes-and-other-useful-options-for-saige-gene)
-
-
+   * [Notes and other useful options for SAIGE-GENE](#notes-and-other-useful-options-for-saige-gene)
+      * [Step 1](#step-1)
+      * [Step 2](#step-2)
 
 # Get Ready
 1. Login to the workshop cluster workshop.colorado.edu
@@ -372,9 +371,9 @@ less -S ./output/example_binary.SAIGE.gene.txt_single
 Same as the output by SAIGE for single-variant association tests
 
 
-### Notes and other useful options for SAIGE-GENE
+## Notes and other useful options for SAIGE-GENE
 
-#### Step 1
+### Step 1
 * IsSparseKin=TRUE must be specified for SAIGE-GENE
 * The step 1 model result from the single-variant assoc test can be re-used, except that for gene-based tests, variance ratios for multiple MAC categories and a sparse GRM need to be used (IsSparseKin=TRUE).
 * with IsSparseKin=TRUE, no sparseGRMFile and sparseGRMSampleIDFile are specified (step 0 has not been done beforehand), a sparse GRM will be created based on the relatednessCutoff in this step.
@@ -395,7 +394,7 @@ corresponding to
   20.5 < MAC
 
 
-#### Step 2
+### Step 2
 
 * The computation will be ~5 times slower using VCF input than using BGEN and SAV input.
 * IsSingleVarinGroupTest=TRUE is to perform single-variant association tests as well for markers included in the gene-based tests
