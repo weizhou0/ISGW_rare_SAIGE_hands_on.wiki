@@ -1,3 +1,21 @@
+Table of Contents
+=================
+
+* [Get Ready](#get-ready)
+* [Running SAIGE for single variant association tests](#running-saige-for-single-variant-association-tests)
+   * [SAIGE has two steps](#saige-has-two-steps)
+   * [Step 1: fitting the null logistic/linear mixed model](#step-1-fitting-the-null-logisticlinear-mixed-model)
+      * [Input files](#input-files)
+      * [Fit the null logistic mixed model for binary traits (<em>--traitType=binary</em>):](#fit-the-null-logistic-mixed-model-for-binary-traits---traittypebinary)
+      * [Fit the null linear mixed model for quantitative traits (<em>--traitType=quantitative</em>):](#fit-the-null-linear-mixed-model-for-quantitative-traits---traittypequantitative)
+      * [Output files](#output-files)
+   * [Step 2: performing single-variant association tests](#step-2-performing-single-variant-association-tests)
+      * [Input files](#input-files-1)
+      * [Perform single-variant association tests](#perform-single-variant-association-tests)
+      * [Output file](#output-file)
+   * [Generate QQ plots for association p-values](#generate-qq-plots-for-association-p-values)
+      * [Other useful options and notes](#other-useful-options-and-notes)
+      * [Useful options specifically for binary phenotypes](#useful-options-specifically-for-binary-phenotypes)
 
 # Get Ready
 1. Login to the workshop cluster workshop.colorado.edu
