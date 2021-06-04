@@ -1,5 +1,5 @@
 
-## Get Ready
+# Get Ready
 1. Login to the workshop cluster workshop.colorado.edu
 2. Copy the example data folder to your directory and go to the folder extdata
 ```
@@ -14,16 +14,16 @@ singularity run /usr/local/lib/singularity/saige.sif
 
 After this session is done, type *exit* to quit the singularity
 
-## Running SAIGE for single variant association tests
-### SAIGE
+# Running SAIGE for single variant association tests
+## SAIGE has two steps
 ![2 steps in SAIGE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE_outline.png)
 
-### Step 1: fitting the null logistic/linear mixed model
+## Step 1: fitting the null logistic/linear mixed model
 * For **binary traits**, a null logistic mixed model will be fitted (*--traitType=binary*).  <br/>
 * For **quantitative traits**, a null linear mixed model will be fitted (*--traitType=quantitative*) and needs to be inverse normalized (*--invNormalize=TRUE*) <br/>
 
 
-##### Input files
+### Input files
 1. Genotype file for constructing the genetic relationship matrix (GRM)  <br/>
 SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix is same for .bed, .bim. and .fam. This example plink file contains genotypes for 128,868 genetic markers of 1,000 samples (100 families, each family has 10 members)  <br/>
 ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.v2.bed
@@ -41,10 +41,7 @@ head./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt
 ![2 steps in SAIGE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/pheno_head.png)
 
 
-##### Check the help info for step 1:
-
-
-##### Fit the null logistic mixed model for binary traits (*--traitType=binary*):
+### Fit the null logistic mixed model for binary traits (*--traitType=binary*):
 
 ```
 step1_fitNULLGLMM.R     \
@@ -77,12 +74,12 @@ The screen output ends with the following text if the job above has been run suc
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGE_log.png)
 
 
-##### Fit the null linear mixed model for quantitative traits (*--traitType=quantitative*):
+### Fit the null linear mixed model for quantitative traits (*--traitType=quantitative*):
 
 For Quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE *--invNormalize=TRUE* and *--traitType=quantitative*
 
 
-##### Output files
+### Output files
 
 1. model file containing the null model fitting results in an R list named modglmm (**input for step 2**) <br/>
 ./output/example_binary.rda
@@ -129,12 +126,12 @@ less -S ./output/example_binary_30markers.SAIGE.results.txt
 
 
 
-#### Step 2: performing single-variant association tests
+## Step 2: performing single-variant association tests
 * For **binary traits**, saddlepoint approximation will used to account for case-control imbalance.
 * File formats for dosages/genotypes of genetic variants to be tested can be used: VCF, [BGEN](https://bitbucket.org/gavinband/bgen/overview), [SAV](https://github.com/statgen/savvy)
 
 
-##### Input files
+### Input files
 1. Dosage/genotype file containing dosages or gentoypes of markers to test <br/>
 SAIGE supports different formats for dosages: VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html) and [SAV](https://github.com/statgen/savvy). We will use BGEN in the example today
 
@@ -186,7 +183,7 @@ head ./input/samplefileforBgen.txt
 ./output/example_binary.varianceRatio.txt
 
 
-##### Perform single-variant association tests
+### Perform single-variant association tests
 <!--
 ```
 #VCF input with genotypes --vcfField=GT
@@ -266,7 +263,7 @@ The screen output ends with the following text if the job above has been run suc
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step2_SAIGE_log.png)
 
 
-##### Output file
+### Output file
 A file with association test results
 ```
 #To take a look at the file
@@ -304,7 +301,7 @@ NOTE:
 Tstat_cond, p.value_cond, varT_cond, BETA_cond, SE_cond: summary stats for conditional analysis
 
 
-#### An example with a signal
+### An example with a signal
 * p.value in Step 2 for the marker is ~5.46 x 10^-7
 ```
 ##the phenotype has case-control ratio 1:9 for 1000 samples in 100 families.
@@ -335,8 +332,8 @@ less -S ./output/example_binary_positive_signal.assoc.step2.txt
 ```
 -->
 
-The commnads are the same for quantitative traits and binary traits. For binary traits, the step 2 automatically applies the saddlepoint approximation to account for unbalanced case-control ratios.
-##### Useful options specifically for binary phenotypes
+The commands are the same for quantitative traits and binary traits. For binary traits, step 2 automatically applies the saddlepoint approximation to account for unbalanced case-control ratios.
+### Useful options specifically for binary phenotypes
 
 * --IsOutputAFinCaseCtrl=TRUE can be specified to output allele frequencies in cases and controls
 * --IsOutputNinCaseCtrl=TRUE can be specified to output sample sizes of cases and controls for each marker
