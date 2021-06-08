@@ -31,13 +31,15 @@ The user needs to open R first (Just type R in the colorado terminal).
 
 ## Option (1): We already pre-installed SKAT in colorado cluster, you can call the library by the following command.
 
-    library(SKAT,lib.loc="/home/zhangchen/R/x86_64-pc-linux-gnu-library/4.0") ##call SKAT from pre-installed location 
+    ##call SKAT from pre-installed location 
+    library(SKAT,lib.loc="/home/zhangchen/R/x86_64-pc-linux-gnu-library/4.0") 
 
 ## Option (2): Alternatively, you can install and call SKAT package in your local library by the following command
 
-    install.packages("SKAT")  ## install SKAT
-
-    library(SKAT)  ## call SKAT package from the local
+    ## install SKAT
+    install.packages("SKAT")  
+    ## call SKAT package from the local
+    library(SKAT) 
 
     ## Warning: package 'SKAT' was built under R version 4.0.5
 
@@ -59,7 +61,8 @@ gender, first four principal components as covariates.
 
     data(SKAT.example)
     attach(SKAT.example)
-    head(Z[,1:10])#the header of first 10 columns of the genotype matrix Z 
+    # show the header of first 10 columns of the genotype matrix Z 
+    head(Z[,1:10])
 
     ##      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]
     ## [1,]    0    0    0    0    2    0    0    0    0     0
@@ -69,7 +72,8 @@ gender, first four principal components as covariates.
     ## [5,]    0    0    0    0    1    0    0    0    0     0
     ## [6,]    0    0    0    0    0    0    0    0    0     0
 
-    head(y.c)#the header of continuous phenotype 
+    # show the header of continuous phenotype 
+    head(y.c) 
 
     ##             [,1]
     ## [1,]  0.49288979
@@ -79,11 +83,13 @@ gender, first four principal components as covariates.
     ## [5,]  1.08541204
     ## [6,]  1.44127983
 
-    head(y.b)#the header of binary phenotype 
+    # show the header of binary phenotype 
+    head(y.b) 
 
     ## [1] 1 0 0 0 1 1
 
-    head(X)#the header of covariates matrix. In the real data analysis, we usually need to include age, gender, first four principal components as covariates. 
+    #show the header of covariates matrix. In the real data analysis, we usually need to include age, gender, first four principal components as covariates. 
+    head(X)
 
     ##      [,1]        [,2]
     ## [1,]    0 -0.11464087
