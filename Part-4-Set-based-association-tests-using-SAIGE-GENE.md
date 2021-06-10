@@ -5,7 +5,7 @@ We will run all commands on the workshop cluster.
 Table of Contents
 =================
 
-* [Get Ready](#get-ready)
+* [Get Ready](#get-ready) (Skip this Get Ready step if you've already done this in Part2)
 * [Running SAIGE-GENE for set-based association tests](#running-saige-gene-for-set-based-association-tests)
    * [Step 0: creating a sparse GRM](#step-0-creating-a-sparse-grm)
       * [Input file](#input-file)
