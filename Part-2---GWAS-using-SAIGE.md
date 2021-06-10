@@ -57,7 +57,7 @@ The file can be either space or tab-delimited with a header. It is required that
 Note: Current version of SAIGE does not support categorical covariates that have more than two categories. For categorical covariates, please use dummy variables.
 ```
 #To take a look at the file
-head./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt
+head ./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt
 ```
 ![2 steps in SAIGE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/pheno_head.png)
 
