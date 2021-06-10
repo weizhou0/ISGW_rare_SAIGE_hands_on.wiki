@@ -252,7 +252,7 @@ step2_SPAtests.R \
   --sampleFile=./input/samplefileforBgen.txt \
   --chrom=1 \
   --minMAF=0.0001 \
-  --minMAC=20 \                
+  --minMAC=20 \
   --GMMATmodelFile=./output/example_binary.rda \
   --varianceRatioFile=./output/example_binary.varianceRatio.txt \
   --SAIGEOutputFile=./output/example_binary.SAIGE.bgen.txt \
