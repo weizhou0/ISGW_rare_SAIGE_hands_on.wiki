@@ -31,14 +31,14 @@ The user needs to open R first (Just type R in the colorado terminal).
 
 ## Option (1): We already pre-installed SKAT in colorado cluster, you can call the library by the following command.
 
-    ##call SKAT from pre-installed location 
+    #call SKAT from pre-installed location 
     library(SKAT,lib.loc="/home/zhangchen/R/x86_64-pc-linux-gnu-library/4.0") 
 
 ## Option (2): Alternatively, you can install and call SKAT package in your local library by the following command
 
-    ## install SKAT
+    # install SKAT
     install.packages("SKAT")  
-    ## call SKAT package from the local
+    # call SKAT package from the local
     library(SKAT) 
 
     ## Warning: package 'SKAT' was built under R version 4.0.5
