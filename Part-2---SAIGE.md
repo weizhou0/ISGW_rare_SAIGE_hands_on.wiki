@@ -391,7 +391,7 @@ less -S ./output/example_binary_positive_signal.assoc.step2.txt
 -->
 
 ### Other useful options and notes
-* --condition = Genetic marker ids (**chr:pos_ref/alt for vcf/sav or marker id for bgen**) separated by comma, e.g.chr3:101651171_C/T,chr3:101651186_G/A, for conditional analysis.
+* --condition = genetic marker ids (**chr:pos_ref/alt for vcf/sav or marker id for bgen**) separated by comma, e.g.chr3:101651171_C/T,chr3:101651186_G/A, for conditional analysis.
 * --minMAC, --minMAF Minimum minor allele frequency and Minimum minor allele count for markers to be tested. The higher threshold between minMAC and minMAF will be used
 * --minInfo Minimum imputation score for imputed markers to be tested
 * Conditional analysis based summary stats can be performed (--condition) in Step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
