@@ -128,6 +128,7 @@ Later, you may play around with different prevalences and MAFs to see how they a
 
 # Other useful options
 
-Effect sizes can be estimated using Firth’s method, and thus computationally expensive. Therefore,
+* Effect sizes can be estimated using Firth’s method, and thus computationally expensive. Therefore,
 it is recommended that beta parameters are only to be estimated when the p-value is very small
 (denoted by beta.out = TRUE, and beta.Cutoff = 5*10^-7). 
+* More information for the package can be found [here](https://cran.rstudio.com/web/packages/SPAtest/SPAtest.pdf) 
