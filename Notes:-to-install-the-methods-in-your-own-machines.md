@@ -11,6 +11,8 @@ Here are the ways to install them in your own machines
 
 ## How to install and run SAIGE and SAIGE-GENE
 
+**Please always refer to this [github](https://github.com/weizhouUMICH/SAIGE/edit/master/README.md) page for the up-to-date installation##
+
 
 ### Install SAIGE/SAIGE-GENE
 
