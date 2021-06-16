@@ -13,6 +13,7 @@ Table of Contents
    * [Example 1: First, generate a balanced (prevalence 50%) phenotype, and common variants (MAF 10%):](#example-1-first-generate-a-balanced-prevalence-50-phenotype-and-common-variants-maf-10)
    * [Example 2: Now, try a moderately unbalanced phenotype (prevalence 5%), and low-frequency variants (MAF 1%)](#example-2-now-try-a-moderately-unbalanced-phenotype-prevalence-5-and-low-frequency-variants-maf-1)
    * [Example 3: Extremely unbalanced phenotype (prevalence 1%) and low-frequency variants (MAF 5%)](#example-3-extremely-unbalanced-phenotype-prevalence-1-and-low-frequency-variants-maf-5)
+* [Other useful options](#other-useful-options)
 
 
 
