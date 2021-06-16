@@ -98,7 +98,8 @@ step1_fitNULLGLMM.R --help
 
 
 The screen output ends with the following text if the job above has been run successfully  <br/>
-**The values in the decimal might be different due to the rounding errors of different machines, e.g 0.9340962 instead of 0.9340965**
+
+**The values in the decimal might be different due to the rounding errors of different machines, e.g 0.9340962 instead of 0.9340965** <br/>
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGE_log.png)
 
 Note for Quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE *--invNormalize=TRUE* and *--traitType=quantitative*
