@@ -27,5 +27,5 @@ Markdown | Less | Pretty
 
 4. The 4 parts are independent of each other.
 
-5. The programs of the four methods have been already pre-installed in the workshop cluster for the hands on practical. Here are the [ways](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/wiki/Notes:-to-install-the-methods-in-your-own-machines) to install them in your own machines. 
+5. The programs of the four methods have been already pre-installed in the workshop cluster for the hands on practical. Here are the [ways](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/wiki/Notes:-to-install-the-methods-in-your-own-machines) to install them in your own machines for data analyses in the future. 
  
