@@ -1,5 +1,5 @@
 In this tutorial, we will perform single-variant association tests using SAIGE, which accounts for sample relatedness, unbalanced case-control ratios in binary phenotypes, and is scalable for large data sizes. <br/>
-We will run all commands first on the workshop cluster and then generate the QQ plots using Rstudio. 
+We will use Rstudio terminal to run Linux commands first and then use Rstudio console to run Rscripts to generate the QQ plots. 
 
 
 Table of Contents
