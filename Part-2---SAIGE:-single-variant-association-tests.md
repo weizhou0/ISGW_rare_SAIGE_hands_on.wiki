@@ -22,16 +22,18 @@ Table of Contents
 
 # Get Ready
 1. Go to https://workshop.colorado.edu/rstudio and login with your username and password (**SKIP if you are already on the Rstudio from Part 1**)
-2. Click on the terminal tab
-![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/terminal_Rstudio.png)
+2. Click the terminal tab </br>
+
+![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/terminal_Rstudio2.png)
 
 
-3. Copy the example data folder to your directory and go to the folder extdata
+3. Copy the example data folder to your home directory and go to the folder extdata
 ```
+cd
 cp -r /home/weiz/extdata ./
 cd extdata
 ```
-3. Run the following command to call the singularity container of SAIGE/SAIGE-GENE.
+4. Run the following command to call the singularity container of SAIGE/SAIGE-GENE.
 ```
 singularity run /usr/local/lib/singularity/saige.sif
 ```
@@ -319,16 +321,20 @@ NOTE:
 * AF.Cases: allele frequency of allele 2 in cases (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
 * AF.Controls: allele frequency of allele 2 in controls (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
 
-## Generate QQ plots for association p-values 
+## Generate QQ plots for association p-values
+**We need to use R script for plotting, so please switch to the console in Rstutio**
+![console_Rstudio](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/console_Rstudio.png)
 
 The output results contain the p values with (p.value) and without (p.value.NA) SPA adjustment. Now, we generate QQ plots for Score tests with and without SPA. 
 
-**Please go to https://workshop.colorado.edu/rstudio and login with the same username and password to open the Rstudio page.** 
+```
+#Set the working directory in Rstudio console to the extdata folder. Please change the path if the extdata folder is not in your home directory on the cluster
+setwd("~/extdata/") 
+```
 
 ```
-#Set the working directory in R studio console to the extdata folder. Please change the path if the extdata folder is not in your home directory on the cluster
-setwd("~/extdata/") 
-#read in the output file in the **extdata/output/**
+
+#read in the output file in the output folder in extdata
 data = read.table("./output/example_binary.SAIGE.bgen.txt", header=T)
 
 #function to generate a QQ plot
@@ -345,7 +351,7 @@ plot_qq(data$p.value.NA,title="SAIGE without SPA")
 plot_qq(data$p.value,title="SAIGE with SPA")
 ```
 
-![QQ plot](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE_QQ.png)
+![QQ plot](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/output_SAIGE_plot.png)
 
 
 <!--
