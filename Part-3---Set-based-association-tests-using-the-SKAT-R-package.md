@@ -8,7 +8,7 @@ Table of Contents
 =================
 
 * [Open Rstudio](#open-rstudio)
-   * [Go to <a href="https://workshop.colorado.edu/rstudio" rel="nofollow">https://workshop.colorado.edu/rstudio</a> and login with the same username and password](#go-to-httpsworkshopcoloradoedurstudio-and-login-with-the-same-username-and-password)
+   * [Go to <a href="https://workshop.colorado.edu/rstudio" rel="nofollow">https://workshop.colorado.edu/rstudio</a> and login with your username and password](#go-to-httpsworkshopcoloradoedurstudio-and-login-with-the-same-username-and-password)
 * [1. Load the package and data](#1-load-the-package-and-data)
    * [Load the pre-installed SKAT on the cluster](#We-already-pre-installed-skat-in-colorado-cluster-you-can-call-the-library-by-the-following-command)
    * [Load the data](#load-the-data)
@@ -20,7 +20,7 @@ Table of Contents
 
 # Open Rstudio
 
-## Go to https://workshop.colorado.edu/rstudio and login with the same username and password
+## Go to https://workshop.colorado.edu/rstudio and login with your username and password
 
 In this section, we will copy and paste the provided commands to the Rstudio console
 
