@@ -22,7 +22,7 @@ Table of Contents
       * [Step 1](#step-1)
       * [Step 2](#step-2)
 
-**Skip this if you've already done Part 2, please switch to the Rstudio terminal**
+**Skip Get Ready if you've already done Part 2, please switch to the Rstudio terminal**
 # Get Ready 
 1. Go to https://workshop.colorado.edu/rstudio and login with your username and password (**SKIP if you are already on the Rstudio from Part 1**)
 2. Click the terminal tab </br>
