@@ -23,9 +23,9 @@ Table of Contents
 
 In this section, we will copy and paste the provided commands to the Rstudio console
 
-# 1. Load the package and data
+![console_Rstudio](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/console_Rstudio.png)
 
-The user needs to open R first (Just type R in the colorado terminal).
+# 1. Load the package and data
 
 ## We already pre-installed SKAT in colorado cluster, you can call the library by the following command.
 
