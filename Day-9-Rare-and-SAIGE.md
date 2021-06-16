@@ -27,7 +27,7 @@ Markdown | Less | Pretty
 
 4. The 4 parts are independent of each other.
 
-5. The programs of the four methods have been already pre-installed in the workshop cluster for the hands-on. Here are the [ways](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/wiki/Notes:-to-install-the-methods-in-your-own-machines) to install them in your own machines for future data analyses.
+5. The programs of the four methods have been pre-installed in the workshop cluster for the hands-on. Here are the [ways](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/wiki/Notes:-to-install-the-methods-in-your-own-machines) to install them in your own machines for future data analyses.
 
 6. We will run the Linux scripts in Part 2 (SAIGE) and Part 4 (SAIGE-GENE) in the Linux terminal within RStudio for today's workshop hands-on. The sample Linux scripts can be run directly on a Linux cluster through SSH login.  
 
