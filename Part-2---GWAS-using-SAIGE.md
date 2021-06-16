@@ -21,8 +21,12 @@ Table of Contents
       * [Useful options specifically for binary phenotypes](#useful-options-specifically-for-binary-phenotypes)
 
 # Get Ready
-1. Login to the workshop cluster workshop.colorado.edu
-2. Copy the example data folder to your directory and go to the folder extdata
+1. Go to https://workshop.colorado.edu/rstudio and login with your username and password (**SKIP if you are already on the Rstudio from Part 1**)
+2. Click on the terminal tab
+![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/terminal_Rstudio.png)
+
+
+3. Copy the example data folder to your directory and go to the folder extdata
 ```
 cp -r /home/weiz/extdata ./
 cd extdata
@@ -83,7 +87,7 @@ step1_fitNULLGLMM.R     \
 * --sampleIDColinphenoFile Column name of sample IDs in the phenotype file
 * --traitType binary/quantitative
 * --outputPrefix Path and prefix of the output files
-* --IsOverwriteVarianceRatioFile Whether to overwrite the variance ratio file if the file already exist
+* --IsOverwriteVarianceRatioFile Whether to overwrite the variance ratio file if the file already exists
 * --nThreads number of CPUs to be used for Step 1. **Note:** the computation time linearly decreases as the nThreads increases
 
 For more detailed parameter list. You may run
@@ -91,7 +95,8 @@ For more detailed parameter list. You may run
 step1_fitNULLGLMM.R --help
 
 
-The screen output ends with the following text if the job above has been run successfully
+The screen output ends with the following text if the job above has been run successfully  <br/>
+**The values in the decimal might be different due to the rounding errors of different machines, e.g 0.9340962 instead of 0.9340965**
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGE_log.png)
 
 Note for Quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE *--invNormalize=TRUE* and *--traitType=quantitative*
@@ -321,8 +326,10 @@ The output results contain the p values with (p.value) and without (p.value.NA) 
 **Please go to https://workshop.colorado.edu/rstudio and login with the same username and password to open the Rstudio page.** 
 
 ```
-#read in the output file. Please change the path if the extdata folder is not in your home directory on the cluster 
-data = read.table("~/extdata/output/example_binary.SAIGE.bgen.txt", header=T)
+#Set the working directory in R studio console to the extdata folder. Please change the path if the extdata folder is not in your home directory on the cluster
+setwd("~/extdata/") 
+#read in the output file in the **extdata/output/**
+data = read.table("./output/example_binary.SAIGE.bgen.txt", header=T)
 
 #function to generate a QQ plot
 plot_qq<-function(pval,title)
