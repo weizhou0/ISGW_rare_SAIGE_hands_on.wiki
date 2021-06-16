@@ -23,7 +23,7 @@ Table of Contents
 
 In this section, we will copy and paste the provided commands to the Rstudio console and check the output plots in the Rstudio plot panel on the right
 
-## Lload the SPAtest package
+## Load the SPAtest package
 
 The SPAtest package is pre-installed in the workshop cluster. You can also install it on your local machine using:
 
