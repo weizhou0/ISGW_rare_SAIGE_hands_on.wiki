@@ -2,7 +2,6 @@ In this section, we will go over how to run the Saddlepoint Approximation Test (
 We will run all commands using Rstudio.
 
 
-
 Table of Contents
 =================
 
@@ -23,16 +22,18 @@ Table of Contents
 
 In this section, we will copy and paste the provided commands to the Rstudio console and check the output plots in the Rstudio plot panel on the right
 
+![Rstudio_console_plot](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/Rstudio_console_plot.png
+)
+
 ## Load the SPAtest package
 
-The SPAtest package is pre-installed in the workshop cluster. You can also install it on your local machine using:
-
-install.packages("SPAtest")
-
+The SPAtest package is pre-installed in the workshop cluster. 
 Load the SPAtest package:
 
 	library("SPAtest",lib.loc="/home/rounak/R_Packages")
-	#Remove the 'lib.loc' argument if you have manually installed the SPAtest package
+
+You can also install it on your local machine using: install.packages("SPAtest")
+
 
 ## Functions to generate the data and generate QQ plots
 
