@@ -29,11 +29,11 @@ In this section, we will copy and paste the provided commands to the Rstudio con
 
 The user needs to open R first (Just type R in the colorado terminal).
 
-## Option (1): We already pre-installed SKAT in colorado cluster, you can call the library by the following command.
+## We already pre-installed SKAT in colorado cluster, you can call the library by the following command.
 
     #call SKAT from pre-installed location 
     library(SKAT,lib.loc="/home/zhangchen/R/x86_64-pc-linux-gnu-library/4.0") 
-
+<---!
 ## Option (2): Alternatively, you can install and call SKAT package in your local library by the following command
 
     # install SKAT
@@ -48,7 +48,7 @@ The user needs to open R first (Just type R in the colorado terminal).
     ## Loading required package: SPAtest
 
     ## Warning: package 'SPAtest' was built under R version 4.0.3
-
+--->
 ## load the data
 
 
