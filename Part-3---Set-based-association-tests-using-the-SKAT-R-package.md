@@ -129,32 +129,10 @@ r.corr=0).
 
 # 3. run SKAT model with a binary trait
 
-
-## SKATBinary function
-
-
-Similarly to continuous trait, SKAT Null Model function should be used
-in prior. We can also get SKAT, burden and SKAT-O p-values through the
-function SKATBinary.
-
-    # binary trait
-    obj<-SKAT_Null_Model(y.b ~ X, out_type="D")
-
-    SKATBinary(Z,obj,method="SKATO")$p.value ##SKAT-O p.value
-
-    ## [1] 0.1008976
-
-    SKATBinary(Z, obj, method="SKAT")$p.value ##SKAT p.value
-
-    ## [1] 0.1401991
-
-    SKATBinary(Z, obj, method="Burden")$p.value ##Burden p.value
-
-    ## [1] 0.06095529
-
 ## SKATBinary\_Robust function
 
-We have recently developed a more scalable and accurate method for binary
+Similarly to continuous trait, SKAT Null Model function should be used
+in prior. We have recently developed a more scalable and accurate method for binary
 traits, which is implemented in SKATBinary\_Robust function. This method
 utilizes saddlepoint approximation and efficient resampling to address
 the inflation of type I error rates when the case control ratio is
