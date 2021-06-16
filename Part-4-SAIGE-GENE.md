@@ -1,11 +1,11 @@
 In this tutorial, we will perform set-based association tests using SAIGE-GENE, which is implemented in the SAIGE library. <br/>
-We will run all commands on the workshop cluster. 
+We will use **Rstudio terminal to run Linux commands**
 
 
 Table of Contents
 =================
 
-* [Get Ready](#get-ready) (Skip this Get Ready step if you've already done this in Part2)
+* [Get Ready](#get-ready) (**Skip this if you've already done Part 2, please switch to the Rstudio terminal**)
 * [Running SAIGE-GENE for set-based association tests](#running-saige-gene-for-set-based-association-tests)
    * [Step 0: creating a sparse GRM](#step-0-creating-a-sparse-grm)
       * [Input file](#input-file)
@@ -22,20 +22,31 @@ Table of Contents
       * [Step 1](#step-1)
       * [Step 2](#step-2)
 
-# Get Ready
-1. Login to the workshop cluster workshop.colorado.edu
-2. Copy the example data folder to your directory and go to the folder extdata
+**Skip this if you've already done Part 2, please switch to the Rstudio terminal**
+# Get Ready 
+1. Go to https://workshop.colorado.edu/rstudio and login with your username and password (**SKIP if you are already on the Rstudio from Part 1**)
+2. Click the terminal tab </br>
+
+![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/terminal_Rstudio2.png)
+
+
+3. Copy the example data folder to your home directory and go to the folder extdata **Skip this if you've already done Part 2**
 ```
+cd
 cp -r /home/weiz/extdata ./
 cd extdata
 ```
-3. Run the following command to call the singularity container of SAIGE/SAIGE-GENE.
+4. Run the following command to call the singularity container of SAIGE/SAIGE-GENE. **Skip this if you've already done Part 2**
 ```
 singularity run /usr/local/lib/singularity/saige.sif
 ```
 ![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/Singularity.png)
 
 After this session is done, type *exit* to quit the singularity
+
+**Skip above if you've already done Part 2, please switch to the Rstudio terminal**
+
+
 
 # Running SAIGE-GENE for set-based association tests
 ![2 steps in SAIGE-GENE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE-GENE_outline.png)
@@ -54,6 +65,12 @@ createSparseGRM.R	\
 	--numRandomMarkerforSparseKin=2000 \
 	--relatednessCutoff=0.125
 ```
+
+* --plinkFile Path to plink file for creating the sparse genetic relationship matrix (GRM)
+* --nThreads number of CPUs to be used. **Note:** the computation time linearly decreases as the nThreads increases
+* --outputPrefix Path and prefix to the output files
+* --numRandomMarkerforSparseKin number of randomly selected markers to be used to identify related samples for sparse GRM [default=2000]
+* --relatednessCutoff The threshold to treat two samples as unrelated. Any value below this value will be set to 0 in the sparse GRM. 0.125 is the relatedness coefficient for 3rd-degree relatives (0.5^3)
 
 ### Input file
 
