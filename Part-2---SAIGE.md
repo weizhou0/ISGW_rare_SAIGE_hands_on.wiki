@@ -80,7 +80,7 @@ step1_fitNULLGLMM.R     \
         --traitType=binary        \
         --outputPrefix=./output/example_binary \
         --IsOverwriteVarianceRatioFile=TRUE \
-        --nThreads=1
+        --nThreads=4
 ```
 * --plinkFile Path to plink file for creating the genetic relationship matrix (GRM)
 * --phenoFile Path to the phenotype file
