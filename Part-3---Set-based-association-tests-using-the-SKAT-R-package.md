@@ -9,10 +9,9 @@ Table of Contents
 
 * [Open Rstudio](#open-rstudio)
    * [Go to <a href="https://workshop.colorado.edu/rstudio" rel="nofollow">https://workshop.colorado.edu/rstudio</a> and login with the same username and password](#go-to-httpsworkshopcoloradoedurstudio-and-login-with-the-same-username-and-password)
-* [1. load the package and data](#1-load-the-package-and-data)
-   * [Option (1): We already pre-installed SKAT in colorado cluster, you can call the library by the following command.](#option-1-we-already-pre-installed-skat-in-colorado-cluster-you-can-call-the-library-by-the-following-command)
-   * [Option (2): Alternatively, you can install and call SKAT package in your local library by the following command](#option-2-alternatively-you-can-install-and-call-skat-package-in-your-local-library-by-the-following-command)
-   * [load the data](#load-the-data)
+* [1. Load the package and data](#1-load-the-package-and-data)
+   * [Load the pre-installed SKAT on the cluster](#We-already-pre-installed-skat-in-colorado-cluster-you-can-call-the-library-by-the-following-command)
+   * [Load the data](#load-the-data)
 * [2. run SKAT model with a continuous trait](#2-run-skat-model-with-a-continuous-trait)
 * [3. run SKAT model with a binary trait](#3-run-skat-model-with-a-binary-trait)
    * [SKATBinary function](#skatbinary-function)
@@ -25,7 +24,7 @@ Table of Contents
 
 In this section, we will copy and paste the provided commands to the Rstudio console
 
-# 1. load the package and data
+# 1. Load the package and data
 
 The user needs to open R first (Just type R in the colorado terminal).
 
@@ -33,7 +32,7 @@ The user needs to open R first (Just type R in the colorado terminal).
 
     #call SKAT from pre-installed location 
     library(SKAT,lib.loc="/home/zhangchen/R/x86_64-pc-linux-gnu-library/4.0") 
-<---!
+<!--
 ## Option (2): Alternatively, you can install and call SKAT package in your local library by the following command
 
     # install SKAT
@@ -48,7 +47,7 @@ The user needs to open R first (Just type R in the colorado terminal).
     ## Loading required package: SPAtest
 
     ## Warning: package 'SPAtest' was built under R version 4.0.3
---->
+-->
 ## load the data
 
 
