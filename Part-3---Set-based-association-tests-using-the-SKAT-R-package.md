@@ -14,7 +14,6 @@ Table of Contents
    * [Load the data](#load-the-data)
 * [2. run SKAT model with a continuous trait](#2-run-skat-model-with-a-continuous-trait)
 * [3. run SKAT model with a binary trait](#3-run-skat-model-with-a-binary-trait)
-   * [SKATBinary function](#skatbinary-function)
    * [SKATBinary_Robust function](#skatbinary_robust-function)
 
 
