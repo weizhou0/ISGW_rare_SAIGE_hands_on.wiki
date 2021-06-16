@@ -55,7 +55,7 @@ matrix (Z) of 2000 individuals and 67 SNPs, vectors of continuous (y.c)
 and binary (y.b) phenotypes, and a covariates matrix (X). Here we
 include one continuous and one binary variable inside X for
 illustration. In the real data analysis, we usually need to include age,
-gender, first four principal components as covariates.
+gender, and genetic principal components, etc. as covariates.
 
     data(SKAT.example)
     attach(SKAT.example)
@@ -99,8 +99,8 @@ gender, first four principal components as covariates.
 
 # 2. run SKAT model with a continuous trait
 
-To test for associations, SKAT Null Model function should be used in
-prior to run SKAT to estimate parameters under the null model of no
+To test for associations, SKAT Null Model function should be used
+prior to running SKAT to estimate parameters under the null model of no
 associations. Then SKAT, burden and SKAT-O p-values can be calculated
 through the function SKAT.
 
@@ -108,10 +108,11 @@ A test statistic of SKAT-O is
 *Q*<sub>*ρ*</sub> = (1 − *ρ*)*Q*<sub>*S*</sub> + *ρ**Q*<sub>*B*</sub>,
 where *Q*<sub>*S*</sub> is a test statistic of SKAT, and
 *Q*<sub>*B*</sub> is a score test statistic of the burden test. The *ρ*
-value can be specified by using the r.corr parameter (default:
-r.corr=0).
+value is the tuning parameter ranging from 0 to 1 and it can be specified 
+by using the r.corr parameter (default: r.corr=0).
 
     # continuous trait 
+    # run the null model first
     obj<-SKAT_Null_Model(y.c ~ X, out_type="C")
 
     SKAT(Z,obj,method="SKATO")$p.value ##SKAT-O p.value
@@ -130,8 +131,7 @@ r.corr=0).
 
 ## SKATBinary\_Robust function
 
-Similarly to continuous trait, SKAT Null Model function should be used
-in prior. We have recently developed a more scalable and accurate method for binary
+We have recently developed a more scalable and accurate method for binary
 traits, which is implemented in SKATBinary\_Robust function. This method
 utilizes saddlepoint approximation and efficient resampling to address
 the inflation of type I error rates when the case control ratio is
@@ -145,6 +145,7 @@ Robust Region-based Rare-Variant Test. AJHG,
 <a href="doi:https://doi.org/10.1016/j.ajhg.2019.11.012" class="uri">doi:https://doi.org/10.1016/j.ajhg.2019.11.012</a>
 
     # binary trait
+    # run the null model first
     obj<-SKAT_Null_Model(y.b ~ X, out_type="D")
     # Robust approach
     SKATBinary_Robust(Z,obj,method="SKATO")$p.value ##SKAT-O p.value
