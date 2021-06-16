@@ -123,4 +123,10 @@ Now, we see the inflation in score test when not using SPA adjustment. But SPA a
 Example output:
 ![QQ plots for Example 3](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/QQplots_workshop_SPAtest3.png)
 
-You may play around with different prevalences and MAFs to see how they affect the type I error inflation in the Score test, and evaluate the performance of SPA test.
+Later, you may play around with different prevalences and MAFs to see how they affect the type I error inflation in the Score test, and evaluate the performance of SPA test.
+
+# Other useful options
+
+Effect sizes can be estimated using Firth’s method, and thus computationally expensive. Therefore,
+it is recommended that beta parameters are only to be estimated when the p-value is very small
+(denoted by beta.out = TRUE, and beta.Cutoff = 5*10^-7). 
