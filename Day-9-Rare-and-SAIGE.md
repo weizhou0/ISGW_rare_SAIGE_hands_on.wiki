@@ -1,5 +1,5 @@
 Welcome to hands-on for the rare+SAIGE session of the 2021 International Statistical Genetics Workshop! <br/>
-There are 4 tutorials corresponding to the 4 lectures, each introducing one method genetic association tests. 
+There are 4 tutorials corresponding to the 4 lectures, each introducing one method for genetic association tests. 
 
 | Practical        | Method           | Single-variant association tests  <br> (common variants)  |Set-based association tests  <br> (rare variants)  |Related samples  |Case-control imbalance of binary traits  |
 | ------------- |:-------:| :-----:|:-----:|:-----:|:-----:|
@@ -23,12 +23,12 @@ Markdown | Less | Pretty
 
 <img src="https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/github-copy-code-snippet.gif" alt="description of gif" /> 
 
-3. Many details about different parameters and files are provided for future reference. 
+3. We will run the Linux commands of Part 2 (SAIGE) and Part 4 (SAIGE-GENE) in the Linux terminal within RStudio for today's workshop hands-on. The same Linux scripts can be run directly on a Linux cluster through SSH login.  
 
-4. The 4 parts are independent of each other.
+4. Many details about different parameters and files are provided for future reference. 
 
-5. The programs of the four methods have been pre-installed in the workshop cluster for the hands-on. Here are the [ways](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/wiki/Notes:-to-install-the-methods-in-your-own-machines) to install them in your own machines for future data analyses.
+5. The 4 parts are independent of each other.
 
-6. We will run the Linux commands of Part 2 (SAIGE) and Part 4 (SAIGE-GENE) in the Linux terminal within RStudio for today's workshop hands-on. The same Linux scripts can be run directly on a Linux cluster through SSH login.  
+6. The programs of the four methods have been pre-installed in the workshop cluster for the hands-on. Here are the [ways](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/wiki/Notes:-to-install-the-methods-in-your-own-machines) to install them in your own machines for future data analyses.
 
 
