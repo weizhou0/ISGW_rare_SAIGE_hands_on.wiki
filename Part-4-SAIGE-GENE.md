@@ -203,7 +203,7 @@ step1_fitNULLGLMM.R     \
 
   ./output/example_binary_cate.varianceRatio.txt.varianceRatio.txt_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseSigma.mtx
 
-  NOTE: the file contains the sparse Sigma matrix, which is NOT the same as the sparse GRM. The sparse Sigma matrix is computed based on the sparse GRM and the results of step 1, so it is phenotyp-specific.
+  NOTE: the file contains the sparse Sigma matrix, which is NOT the same as the sparse GRM. The sparse Sigma matrix is computed based on the sparse GRM and the results of step 1, so it is phenotype-specific.
 
 
 #
@@ -212,7 +212,7 @@ step1_fitNULLGLMM.R     \
 ### Input files
 * same as [step 1 input by SAIGE for single-variant association tests
 
-1. Dosage/genotype file containing dosages or gentoypes of markers to test <br/>
+1. Dosage/genotype file containing dosages or genotypes of markers to test <br/>
 SAIGE supports different formats for dosages: VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html) and [SAV](https://github.com/statgen/savvy).We will use VCF in the example today
 
 <!--
@@ -260,7 +260,7 @@ index file:  ./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz.csi
 less -S ./input/seedNumLow_1_seedNumHigh_200.grp.file
 #press q to quit the file view
 ```
-![group file](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/groupFile.png)
+![group file](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/groupFile2.png)
 
   Each line is for one gene/set of variants. The first element is for gene/set name.
   The rest of the line is for variant ids included in this gene/set. For vcf/sav, the genetic marker ids are in the format chr:pos_ref/alt. For bgen, the genetic marker ids should match the ids in the bgen file. Each element in the line is separated by tab. <br/>
