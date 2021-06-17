@@ -176,3 +176,7 @@ Robust Region-based Rare-Variant Test. AJHG,
     ## [55] 0.412104806 0.941459133 0.506060887 0.860153580 0.473086576 0.422886892
     ## [61] 0.657159566 0.484026157 0.264087222 0.322005078 0.454747534 0.292616715
     ## [67] 0.495359538
+
+# Other useful options
+
+* More information for the SKAT package can be found [here](https://cran.r-project.org/web/packages/SKAT/SKAT.pdf)
