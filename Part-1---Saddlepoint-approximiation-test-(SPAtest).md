@@ -21,7 +21,7 @@ Table of Contents
 
 ## Go to https://workshop.colorado.edu/rstudio and login with the same username and password
 
-In this section, we will copy and paste the provided commands to the Rstudio console and check the output plots in the Rstudio plot panel on the right
+In this section, we will copy and paste the provided commands to the Rstudio console and check the output plots in the Rstudio plots panel on the right
 
 ![Rstudio_console_plot](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/console_Rstudio3.png
 )
