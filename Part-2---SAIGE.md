@@ -276,8 +276,8 @@ Rscript step2_SPAtests.R        \
 -->
 ```
 Rscript step2_SPAtests.R        \
-        --bgenFile=./input/genotype_100markers.bgen    \
-        --bgenFileIndex=./input/genotype_100markers.bgen.bgi \
+        --bgenFile=./input/nfam_1000_n.index_1_MAF_0.01.bgen    \
+        --bgenFileIndex=./input/nfam_1000_n.index_1_MAF_0.01.bgen.bgi \
         --sampleFile=./input/samplelist.txt \
         --AlleleOrder=ref-first \
         --SAIGEOutputFile=./output/genotype_100markers_marker_bgen_fullGRMforNull_with_vr.txt    \
