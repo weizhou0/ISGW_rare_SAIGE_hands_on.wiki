@@ -171,8 +171,11 @@ zcat ./input/dosage_10markers.vcf.gz | less -S
 
 
 * BGEN <br/>
+```
 ./input/nfam_1000_n.index_1_MAF_0.01.bgen
 ./input/nfam_1000_n.index_1_MAF_0.01.bgen.bgi
+```
+
 
 <!--
 * VCF containing genotypes
@@ -272,18 +275,21 @@ Rscript step2_SPAtests.R        \
 ```
 -->
 ```
-step2_SPAtests.R \
-  --bgenFile=./input/nfam_1000_n.index_1_MAF_0.01.bgen \
-  --bgenFileIndex=./input/nfam_1000_n.index_1_MAF_0.01.bgen.bgi \
-  --sampleFile=./input/samplefileforBgen.txt \
-  --chrom=1 \
-  --minMAF=0.0001 \
-  --minMAC=20 \
-  --GMMATmodelFile=./output/example_binary.rda \
-  --varianceRatioFile=./output/example_binary.varianceRatio.txt \
-  --SAIGEOutputFile=./output/example_binary.SAIGE.bgen.txt \
-  --numLinesOutput=1000 \
-  --IsOutputAFinCaseCtrl=TRUE
+Rscript step2_SPAtests.R        \
+        --bgenFile=./input/genotype_100markers.bgen    \
+        --bgenFileIndex=./input/genotype_100markers.bgen.bgi \
+        --sampleFile=./input/samplelist.txt \
+        --AlleleOrder=ref-first \
+        --SAIGEOutputFile=./output/genotype_100markers_marker_bgen_fullGRMforNull_with_vr.txt    \
+        --chrom=1       \
+        --minMAF=0 \
+        --minMAC=20 \
+        --GMMATmodelFile=./output/example_binary.rda \
+        --varianceRatioFile=./output/example_binary.varianceRatio.txt \
+        --is_Firth_beta=TRUE    \
+        --pCutoffforFirth=0.05 \
+        --is_output_moreDetails=TRUE    \
+        --LOCO=TRUE
 ```
 * --bgenFile Path to bgen file.
 * --bgenFileIndex Path to the .bgi file (index of the bgen file)
@@ -295,7 +301,7 @@ step2_SPAtests.R \
 * --varianceRatioFile Path to the input file containing the variance ratio, which is output from the step 1
 * --SAIGEOutputFile Path to the output file containing assoc test results
 * --numLinesOutput Number of markers to be output to the file each time
-* --IsOutputAFinCaseCtrl whether to output allele frequency in cases and controls for binary traits
+* --is_output_moreDetails  Whether to output heterozygous and homozygous counts in cases and controls. By default, FALSE. If True, the columns homN_Allele2_cases, hetN_Allelelogical2_cases, homN_Allele2_ctrls, hetN_Allele2_ctrls will be output [default=FALSE]
 
 For more detailed parameter list. You may run
 
