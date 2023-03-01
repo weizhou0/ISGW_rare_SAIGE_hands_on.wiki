@@ -310,7 +310,7 @@ step2_SPAtests.R --help
 
 The screen output ends with the following text if the job above has been run successfully
 **numPassMarker: 4950** indicates that 4950 markers that pass the filtering (--minMAF, --minMAC) have been tested  <br/>
-![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step2_SAIGE_log.png)
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step2_SAIGE_new_log.png)
 
 
 ### Output file
