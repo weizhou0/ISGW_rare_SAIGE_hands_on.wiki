@@ -280,7 +280,7 @@ Rscript step2_SPAtests.R        \
         --bgenFileIndex=./input/nfam_1000_n.index_1_MAF_0.01.bgen.bgi \
         --sampleFile=./input/samplelist.txt \
         --AlleleOrder=ref-first \
-        --SAIGEOutputFile=./output/genotype_100markers_marker_bgen_fullGRMforNull_with_vr.txt    \
+        --SAIGEOutputFile=./output/example_binary.SAIGE.bgen.txt    \
         --chrom=1       \
         --minMAF=0 \
         --minMAC=20 \
