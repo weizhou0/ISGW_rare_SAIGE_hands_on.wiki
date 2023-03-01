@@ -31,7 +31,7 @@ In this section, we will copy and paste the provided commands to the Rstudio con
 The SPAtest package is pre-installed in the workshop cluster. 
 Load the SPAtest package:
 
-	library("SPAtest",lib.loc="/home/rounak/R_Packages")
+	library("SPAtest")
 
 You can also install it on your local machine using: install.packages("SPAtest")
 
