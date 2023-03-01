@@ -99,8 +99,8 @@ step1_fitNULLGLMM.R --help
 
 The screen output ends with the following text if the job above has been run successfully  <br/>
 
-**The values in the decimal might be different due to the rounding errors of different machines, e.g 0.9340962 instead of 0.9340965** <br/>
-![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGE_log.png)
+**The values in the decimal might be different due to the rounding errors of different machines** <br/>
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGE_new_log.png)
 
 Note for Quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE *--invNormalize=TRUE* and *--traitType=quantitative*
 
@@ -198,7 +198,7 @@ zcat ./input/dosage_10markers.vcf.gz | less -S
 This file contains one column for sample IDs corresponding to the sample order in the dosage file. **No header is included.**
 The file is ONLY for BGEN input.
 ```
-head ./input/samplefileforBgen.txt
+head ./input/samplelist.txt
 ```
 
 3. Model file **from step 1**
@@ -213,18 +213,18 @@ head ./input/samplefileforBgen.txt
 <!--
 ```
 #VCF input with genotypes --vcfField=GT
-step2_SPAtests.R	\
-        --vcfFile=./input/genotype_10markers.missingness.vcf.gz \
-        --vcfFileIndex=./input/genotype_10markers.missingness.vcf.gz.csi \
-        --vcfField=GT \
-        --chrom=1 \
-        --minMAF=0.0001 \
-        --minMAC=4 \
+Rscript step2_SPAtests.R        \
+        --vcfFile=./input/genotype_100markers.vcf.gz    \
+        --vcfFileIndex=./input/genotype_100markers.vcf.gz.csi     \
+        --vcfField=GT   \
+        --SAIGEOutputFile=./output/genotype_100markers_marker_vcf.txt \
+        --chrom=1       \
+        --minMAF=0 \
+        --minMAC=20 \
+        --LOCO=FALSE \
         --GMMATmodelFile=./output/example_binary.rda \
-        --varianceRatioFile=./output/example_binary.varianceRatio.txt \
-        --SAIGEOutputFile=./output/example_binary.SAIGE.vcf.genotype.txt \
-        --numLinesOutput=2 \
-        --IsOutputAFinCaseCtrl=TRUE
+        --varianceRatioFile=./output/example_binary.varianceRatio.txt   \
+        --is_output_moreDetails=TRUE
 #VCF input with dosages (--vcfField=DS)
 step2_SPAtests.R \
         --vcfFile=./input/dosage_10markers.vcf.gz \
@@ -239,18 +239,36 @@ step2_SPAtests.R \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 #BGEN input for dosages, --sampleFile is required for BGEN
-step2_SPAtests.R \
-        --bgenFile=./input/genotype_100markers.bgen \
+Rscript step2_SPAtests.R        \
+        --bgenFile=./input/genotype_100markers.bgen    \
         --bgenFileIndex=./input/genotype_100markers.bgen.bgi \
-        --minMAF=0.0001 \
-        --minMAC=4 \
-        --chrom=1 \
-        --sampleFile=./input/samplefileforbgen_10000samples.txt \
+        --sampleFile=./input/samplelist.txt \
+        --AlleleOrder=ref-first \
+        --SAIGEOutputFile=./output/genotype_100markers_marker_bgen_fullGRMforNull_with_vr.txt    \
+        --chrom=1       \
+        --minMAF=0 \
+        --minMAC=20 \
         --GMMATmodelFile=./output/example_binary.rda \
         --varianceRatioFile=./output/example_binary.varianceRatio.txt \
-        --SAIGEOutputFile=./output/example_binary.SAIGE.bgen.txt \
-        --numLinesOutput=2 \
-        --IsOutputAFinCaseCtrl=TRUE
+        --is_Firth_beta=TRUE    \
+        --pCutoffforFirth=0.05 \
+        --is_output_moreDetails=TRUE    \
+        --LOCO=TRUE
+#PLINK input: Using –bedFile, –bimFile, –famFile, –AlleleOrder for PLINK input
+Rscript step2_SPAtests.R        \
+        --bedFile=./input/genotype_100markers.bed       \
+        --bimFile=./input/genotype_100markers.bim       \
+        --famFile=./input/genotype_100markers.fam       \
+        --AlleleOrder=alt-first \
+        --SAIGEOutputFile=./output/genotype_100markers_marker_plink.txt \
+        --chrom=1       \
+        --minMAF=0 \
+        --minMAC=20 \
+        --GMMATmodelFile=./output/example_binary.rda \
+        --varianceRatioFile=./output/example_binary.varianceRatio.txt   \
+        --LOCO=TRUE \
+        --is_output_moreDetails=TRUE
+
 ```
 -->
 ```
