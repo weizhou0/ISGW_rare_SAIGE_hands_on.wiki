@@ -198,7 +198,7 @@ step1_fitNULLGLMM.R     \
 * same as [step 1 input by SAIGE for single-variant association tests
 
 1. Dosage/genotype file containing dosages or genotypes of markers to test <br/>
-SAIGE supports different formats for dosages: VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html) and [SAV](https://github.com/statgen/savvy).We will use VCF in the example today
+SAIGE supports different formats for dosages: VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html) and [SAV](https://github.com/statgen/savvy).We will use BGEN in the example today
 
 <!--
 * BGEN
@@ -246,14 +246,15 @@ less -S ./input/group_new_chrposa1a2.txt
 #press q to quit the file view
 ```
 ![group file](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/groupFile2_new.png)
+  The group file contains at least two lines for each gene/set. The first line has the gene/set name, followed by "var" and variant ids. The second line contains the gene/set name, followed by "anno" and variant annotations. <br/>
+  There can be a third line, which has the gene/set name, followed by "wegiht" and user-specified weights for variants. The third line is optional. If it is not included in the group file, the weights will be calcuated as beta(MAF, 1, 25) by default. <br/>
 
-  Each line is for one gene/set of variants. The first element is for gene/set name.
-  The rest of the line is for variant ids included in this gene/set. For vcf/sav, the genetic marker ids are in the format chr:pos_ref/alt. For bgen, the genetic marker ids should match the ids in the bgen file. Each element in the line is separated by tab. <br/>
 
+5. a file storing the sparse GRM (output by step 0, same input for step 1)  <br/>
+./output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx
 
-5. sparse Sigma file
-./output/example_binary_cate.varianceRatio.txt.varianceRatio.txt_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseSigma.mtx
-
+6. a file storing IDs of the samples in the sparse GRM (output by step 0, same input for step 1) <br/>
+./output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 
 ### Perform set-based association tests
 
@@ -279,21 +280,24 @@ less -S ./input/group_new_chrposa1a2.txt
         --is_fastTest=TRUE
 ```    
 
-* --vcfFile Path to vcf file
-* --vcfFileIndex Path to vcf index file. Indexed by tabix. Path to index for vcf file by tabix, .tbi file by tabix -c -p vcf file.vcf.gz
-* --vcfField DS for dosages or GT for genotypes
-* --chrom string chromosome in vcf to be tested. The string needs to exactly match the chromosome string in the vcf/sav file. For example, '1' does not match 'chr1'
-* --minMAF Minimum minor allele frequency for markers to be tested
-* --minMAC 	Minimum minor allele count for markers to be tested. The higher threshold between minMAC and minMAF will be used
-* --maxMAFforGroupTest Maximum MAF for markers tested in group test
-* --GMMATmodelFile Path to the input file containing the glmm model, which is output from step 1
-* --varianceRatioFile Path to the input file containing the variance ratio, which is output from the step 1
+* --bgenFile Path to bgen file. Path to bgen file. Currently version 1.2 with 8 bit compression is supported
+* --bgenFileIndex Path to the .bgi file (index of the bgen file)
+* --sampleFile Path to the file that contains one column for IDs of samples in the dosage file. For version >= 0.38, this file is only needed for bgen files.
 * --SAIGEOutputFile Path to the output file containing assoc test results
-* --numLinesOutput Number of sets to be output to the file each time
-* --groupFile Path to the file containing the group information for set-based tests. Each line is for one set of variants.
-* --sparseSigmaFile Path to the file containing the sparse Sigma output by step 1
-* --IsSingleVarinGroupTest Whether to perform single-variant assoc tests for genetic markers included in the set-based tests.
-
+* --chrom If LOCO is specified, chrom is required. chrom is also required for VCF/BCF/SAV input. Note: the string needs to exactly match the chromosome string in the vcf/sav file. For example, 1 does not match chr1.
+* --AlleleOrder alt-first or ref-first for bgen or PLINK files
+* --minMAF Minimum minor allele frequency for markers to be tested. The higher threshold between minMAC and minMAF will be used [default=0].
+* --minMAC Minimum minor allele count for markers to be tested. The higher threshold between minMAC and minMAF will be used [default=0.5].
+* --GMMATmodelFile Path to the input file containing the glmm model, which is output from Step 1. Will be used by load()
+* --varianceRatioFile Path to the input file containing the variance ratio, which is output from the Step 1
+* --sparseGRMFile Path to the pre-calculated sparse GRM file that was used in Step 1
+* --sparseGRMSampleIDFile Path to the sample ID file for the pre-calculated sparse GRM. No header is included. The order of sample IDs is corresponding to sample IDs in the sparse GRM
+* --groupFile Path to the file containing the group information for gene-based tests. Each gene/set has 2 or 3 lines in the group file. The first element is the gene/set name. The second element in the first line is to indicate whether this line contains variant IDs (var), annotations (anno), or weights (weight). The line for weights is optional. If not specified, the default weights will be generated based on beta(MAF, 1, 25). Use --weights.beta to change the parameters for the Beta distribution. The variant ids must be in the format chr:pos_ref/alt. Elements are seperated by tab or space.
+* --annotation_in_groupTest annotations of markers to be tested in the set-based tests seperated by comma. using ; to combine multiple annotations in the same test, e.g. lof,missense;lof,missense;lof;synonymous will test lof variants only, missense+lof variants, and missense+lof+synonymous variants. default: lof,missense;lof,missense;lof;synonymous
+* --maxMAF_in_groupTest Max MAF for markers tested in group test seperated by comma. e.g. 0.0001,0.001,0.01, [default=0.01]
+* --is_output_markerList_in_groupTest Whether to output the marker lists included in the set-based tests for each mask.[default=TRUE]
+* --LOCO Whether to apply the leave-one-chromosome-out option. If TRUE, --chrom is required [default=FALSE]
+* --is_fastTest Whether to use the fast mode for tests
 
 For detailed parameter list. You may run
 
@@ -302,7 +306,7 @@ step2_SPAtests.R --help
 
 **The screen output ends with the following text if the job above has been run successfully**
 
-![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step2_SAIGEGENE.png)
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step2_SAIGEGENE_new.png)
 
 
 
