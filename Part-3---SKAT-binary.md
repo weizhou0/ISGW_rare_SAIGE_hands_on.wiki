@@ -30,7 +30,7 @@ In this section, we will copy and paste the provided commands to the Rstudio con
 ## We already pre-installed SKAT in colorado cluster, you can call the library by the following command.
 
     #call SKAT from pre-installed location 
-    library(SKAT,lib.loc="/home/zhangchen/R/x86_64-pc-linux-gnu-library/4.0") 
+    library(SKAT) 
 <!--
 ## Option (2): Alternatively, you can install and call SKAT package in your local library by the following command
 
