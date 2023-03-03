@@ -62,7 +62,7 @@ createSparseGRM.R	\
 	--plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.v2 \
 	--nThreads=4  \
 	--outputPrefix=./output/sparseGRM  \
-	--numRandomMarkerforSparseKin=2000 \
+	--numRandomMarkerforSparseKin=1000 \
 	--relatednessCutoff=0.125
 ```
 
@@ -83,12 +83,12 @@ SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix 
 
 ### Output files
 1. a file storing the sparse GRM
-  ./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx
+  ./output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx
 
   The sparse GRM file can be opened using the *readMM* function in the R library *Matrix*
 
 2. a file storing IDs of the samples in the sparse GRM
-  ./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
+  ./output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 
 
 **The screen output ends with the following text if the job above has been run successfully**
@@ -100,41 +100,41 @@ SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix 
 
 ### Input files
 
-**same as step 1 for single-variant assoc tests and step 0 above** <br/>
+**same as step 1 for single-variant assoc tests** <br/>
 1. Genotype file for constructing the genetic relationship matrix in the plink format <br/>
 
 2. Phenotype file (contains non-genetic covariates if any, such as gender and age)
 
+3. Plink file (contains random markers used for variance ratio estimation)
 
 **output by step 0**
 
-3. a file storing the sparse GRM  <br/>
-./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx
+4. a file storing the sparse GRM  <br/>
+./output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx
 
-4. a file storing IDs of the samples in the sparse GRM <br/>
-./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
+5. a file storing IDs of the samples in the sparse GRM <br/>
+./output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 
-### Fit the null logistic mixed model for binary traits (*--traitType=binary*) and then estimate the categorical variance ratio:
+### Fit the null logistic mixed model for binary traits (*--traitType=binary*) using a sparse GRM (*--useSparseGRMtoFitNULL=TRUE*) and then estimate the categorical variance ratio:
 
 ```
-step1_fitNULLGLMM.R     \
-	      --plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.v2 \
+Rscript step1_fitNULLGLMM.R     \
+        --sparseGRMFile=output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx   \
+        --sparseGRMSampleIDFile=output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt     \
+        --useSparseGRMtoFitNULL=TRUE    \
+        --plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr.forCate_vr \
         --phenoFile=./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt \
+        --isCateVarianceRatio=TRUE \
         --phenoCol=y_binary \
         --covarColList=x1,x2 \
+        --qCovarColList=x2  \
         --sampleIDColinphenoFile=IID \
-        --traitType=binary       \
-        --outputPrefix=./output/example_binary \
-        --outputPrefix_varRatio=./output/example_binary_cate	\
-        --sparseGRMFile=./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx  \
-        --sparseGRMSampleIDFile=./output/sparseGRM_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt \
-        --nThreads=1 \
-        --IsSparseKin=TRUE  \
-        --isCateVarianceRatio=TRUE  \
+        --traitType=binary        \
+        --outputPrefix=./output/example_binary_sparseGRM \
         --IsOverwriteVarianceRatioFile=TRUE
 ```
 
-* --plinkFile Path to plink file for creating the genetic relationship matrix (GRM)
+* --plinkFile Path to plink file that contains random markers used for variance ratio estimation
 * --phenoFile Path to the phenotype file
 * --phenoCol Column name for phenotype to be tested in the phenotype file
 * --covarColList List of covariates (comma separated), matching column names in the phenotype file
@@ -144,8 +144,7 @@ step1_fitNULLGLMM.R     \
 * --outputPrefix_varRatio Path and prefix of the output the variance ratio file. if not specified, it will be set as the outputPrefix
 * --sparseGRMFile Path to the pre-calculated sparse GRM file in Step 0.
 * --sparseGRMSampleIDFile Path to the sample ID file for the pre-calculated sparse GRM in Step 0
-* --nThreads number of CPUs to be used for Step 1. **Note:** the computation time linearly decreases as the nThreads increases
-* --IsSparseKin whether to use the sparse pre-computed sparse GRM to estimate the variance ratio. Needs to be TRUE for gene-based tests for rare variants  
+* --useSparseGRMtoFitNULL whether to use sparse GRM to fit the null model
 * --isCateVarianceRatio Whether to estimate variance ratio based on different MAC categories. Needs to be TRUE for gene-based tests for rare variants
 * --IsOverwriteVarianceRatioFile Whether to overwrite the variance ratio file if the file already exists
 
@@ -155,7 +154,7 @@ step1_fitNULLGLMM.R --help
 
 
 **The screen output ends with the following text if the job above has been run successfully**
-![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGEGENE.png)
+![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGEGENE_new.png)
 
 
 <!--
@@ -186,25 +185,11 @@ step1_fitNULLGLMM.R     \
 
 
 1. model file containing the null model fitting results in an R list named modglmm (**input for step 2**) <br/>
-./output/example_binary.rda
+./output/example_binary_sparseGRM.rda
 
 
 2. variance ratio file(**input for step 2**) <br/>
-./output/example_binary_cate.varianceRatio.txt.varianceRatio.txt
-
-
-3. association result file for the subset of randomly selected markers for estimate the variance ratio (temp file, won't be used next) <br/>
-./output/example_binary_30markers.SAIGE.results.txt
-
-
-**specific to SAIGE-GENE**
-
-4. sparse Sigma file (**input for step 2**)
-
-  ./output/example_binary_cate.varianceRatio.txt.varianceRatio.txt_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseSigma.mtx
-
-  NOTE: the file contains the sparse Sigma matrix, which is NOT the same as the sparse GRM. The sparse Sigma matrix is computed based on the sparse GRM and the results of step 1, so it is phenotype-specific.
-
+./output/example_binary_sparseGRM.varianceRatio.txt
 
 #
 ## Step 2: performing the set-based association tests
@@ -257,10 +242,10 @@ index file:  ./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz.csi
 
 4. Group file <br/>
 ```
-less -S ./input/seedNumLow_1_seedNumHigh_200.grp.file
+less -S ./input/group_new_chrposa1a2.txt
 #press q to quit the file view
 ```
-![group file](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/groupFile2.png)
+![group file](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/groupFile2_new.png)
 
   Each line is for one gene/set of variants. The first element is for gene/set name.
   The rest of the line is for variant ids included in this gene/set. For vcf/sav, the genetic marker ids are in the format chr:pos_ref/alt. For bgen, the genetic marker ids should match the ids in the bgen file. Each element in the line is separated by tab. <br/>
@@ -273,21 +258,25 @@ less -S ./input/seedNumLow_1_seedNumHigh_200.grp.file
 ### Perform set-based association tests
 
 ```
-step2_SPAtests.R \
-        --vcfFile=./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz \
-        --vcfFileIndex=./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz.csi \
-        --vcfField=DS \
-        --chrom=chr1 \
-	--minMAF=0 \
+    Rscript step2_SPAtests.R        \
+        --bgenFile=./input/genotype_100markers.bgen    \
+        --bgenFileIndex=./input/genotype_100markers.bgen.bgi \
+        --SAIGEOutputFile=./output/genotype_100markers_bgen_groupTest_out.txt \
+        --chrom=1 \
+        --AlleleOrder=ref-first \
+        --minMAF=0 \
         --minMAC=0.5 \
-        --maxMAFforGroupTest=0.01       \
-        --GMMATmodelFile=./output/example_binary.rda \
-        --varianceRatioFile=./output/example_binary_cate.varianceRatio.txt.varianceRatio.txt \
-        --SAIGEOutputFile=./output/example_binary.SAIGE.gene.txt  \
-        --numLinesOutput=1 \
-        --groupFile=./input/seedNumLow_1_seedNumHigh_200.grp_50sets.file    \
-        --sparseSigmaFile=./output/example_binary_cate.varianceRatio.txt.varianceRatio.txt_relatednessCutoff_0.125_2000_randomMarkersUsed.sparseSigma.mtx \
-        --IsSingleVarinGroupTest=TRUE
+        --sampleFile=./input/samplelist.txt \
+        --GMMATmodelFile=./output/example_binary_sparseGRM.rda \
+        --varianceRatioFile=./output/example_binary_sparseGRM.varianceRatio.txt      \
+        --sparseGRMFile=output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx   \
+        --sparseGRMSampleIDFile=output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt  \
+        --groupFile=./input/group_new_chrposa1a2.txt    \
+        --annotation_in_groupTest="lof,missense:lof,missense:lof:synonymous"        \
+        --maxMAF_in_groupTest=0.0001,0.001,0.01 \
+        --is_output_markerList_in_groupTest=TRUE \
+        --LOCO=FALSE \
+        --is_fastTest=TRUE
 ```    
 
 * --vcfFile Path to vcf file
