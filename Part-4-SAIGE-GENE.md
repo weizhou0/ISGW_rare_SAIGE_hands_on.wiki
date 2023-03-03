@@ -356,26 +356,36 @@ step2_SPAtests.R \
 ### Output files
 1. A file with region- or gene-based association test results
 ```
-less -S ./output/example_binary.SAIGE.gene.txt
+less -S ./output/genotype_100markers_bgen_groupTest_out.txt
 #press q to quit the file view
 ```
 
 
 * The header of the output file:
- **Gene Pvalue Nmarker_MACCate_1 Nmarker_MACCate_2 Nmarker_MACCate_3 Nmarker_MACCate_4 Nmarker_MACCate_5 Nmarker_MACCate_6 Nmarker_MACCate_7 Nmarker_MACCate_8 markerIDs markerAFs Pvalue_Burden Pvalue_SKAT**
+ **Region	Group	max_MAF	Pvalue	Pvalue_Burden	Pvalue_SKAT	BETA_Burden	SE_Burden	MAC	MAC_case	MAC_control	Number_rare	Number_ultra_rare**
 
-*   Gene : Gene name (as provided in the group file)
-*   **Pvalue: p-value of SKAT-O test**
-*   Nmarker_MACCate_n: number of markers in the gene falling in the nth MAC category (The MAC category is corresponding to the one used for the variance ratio estimation). For example, by default, Nmarker_MACCate_1 is the number of singletons
-*   markerIDs: IDs for variants included in the test
-*   markerAFs: allele frequencies for variants included in the test
-*   Pvalue_Burden: p-value of Burden test
-*   Pvalue_SKAT: p-value of SKAT test
+* Region: set name
+* Group: annotation mask
+* max_MAF: maximum MAF cutoff
+* Pvalue: p value for SKAT-O test
+* Pvalue_Burden: p value for BURDEN test
+* Pvalue_SKAT: p value for SKAT test
+* BETA_Burden: effect size of BURDEN test
+* SE_Burden: standard error of BETA_Burden
+
+if --condition= is used for conditioning analysis, the conditional analysis results will be output
+Pvalue_cond, Pvalue_Burden_cond, Pvalue_SKAT_cond, BETA_Burden_cond, SE_Burden_cond
+
+* MAC: minor allele count in the set
+* MAC_case: minor allele count in cases
+* MAC_control: minor allele count in controls
+* Number_rare: number of markers that are not ultra-rare with MAC > MACCutoff_to_CollapseUltraRare (=10 by default)
+* Number_ultra_rare: number of markers that are ultra-rare with MAC <= MACCutoff_to_CollapseUltraRare (=
 
 
-2. A file with single-variant association test results for genetic variants included in the gene-based tests (if --IsSingleVarinGroupTest=TRUE)
+2. A file with single-variant association test results for genetic variants included in the gene-based tests 
 ```
-less -S ./output/example_binary.SAIGE.gene.txt_single
+less -S ../output/genotype_100markers_bgen_groupTest_out.txt.singleAssoc.txt
 #press q to quit the file view
 ```
 Same as the output by SAIGE for single-variant association tests
@@ -384,37 +394,52 @@ Same as the output by SAIGE for single-variant association tests
 ## Notes and other useful options for SAIGE-GENE
 
 ### Step 1
-* IsSparseKin=TRUE must be specified for SAIGE-GENE
-* The step 1 model result from the single-variant assoc test can be re-used, except that for gene-based tests, variance ratios for multiple MAC categories and a sparse GRM need to be used (IsSparseKin=TRUE).
-* with IsSparseKin=TRUE, no sparseGRMFile and sparseGRMSampleIDFile are specified (step 0 has not been done beforehand), a sparse GRM will be created based on the relatednessCutoff in this step.
-* with IsSparseKin=TRUE, sparseGRMFile and sparseGRMSampleIDFile can be used to specify a pre-calcuated sparse GRM and the sample ids for the sparse GRM (output from step 0). Tested samples would be a subset of samples in the pre-calcuated GRM.
-* To activate the variance ratio estimation based multiple MAC categories, --isCateVarianceRatio=TRUE
-* cateVarRatioMinMACVecExclude and cateVarRatioMaxMACVecInclude are used to specify the MAC categories
-* by default
- --cateVarRatioMinMACVecExclude=0.5,1.5,2.5,3.5,4.5,5.5,10.5,20.5
- --cateVarRatioMaxMACVecInclude=1.5,2.5,3.5,4.5,5.5,10.5,20.5
-corresponding to
-  0.5 < MAC <=  1.5
-  1.5 < MAC <=  2.5
-  2.5 < MAC <=  3.5
-  3.5 < MAC <=  4.5
-  4.5 < MAC <=  5.5
-  5.5 < MAC <=  10.5
-  10.5 < MAC <=  20.5
-  20.5 < MAC
+* Multiple variance ratios need to be estimated based on different minor allele count categories with *--isCateVarianceRatio=TRUE*
+    * Different from Step 1 in SAIGE for single-variant tests in SAIGE, in which only a single variance ratio is estiamted
+    * By default, two variance ratios are estiamted for 10 <= MAC < 20 and MAC >= 20.
+    * Use *--cateVarRatioMinMACVecExclude* and *--cateVarRatioMaxMACVecInclude* to modify the MAC categories
+    * Note that the PLINK file need to contain at least 200 variants whose MAC fall in these categories.
+    * This PLINK file is ONLY used for variance ratio estimation and contains random markers extracted from the PLINK file that is LD pruned and used for GRM and variance ratio estimation
+
+* (Optional) To prepare for the plink file with random markers used for variance ratio estimation 
+    * get ids for 1000 random markers for each MAC category
+    1. calcuate allele counts for each marker in the large plink file
+    ```
+    plink2 --bfile ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr --freq count --out ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr
+    ```
+    2. randomly extract IDs for markers falling in the two MAC categories
+    ```
+    cat <(tail -n +2 ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr.acount | awk '((2*$6-$5) < 20 && (2*$6-$5) >= 10) || ($5 < 20 && $5 >= 10) {print $2}' | shuf -n 1000) \
+    <(tail -n +2 ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr.acount | awk ' $5 >= 20 && (2*$6-$5)>= 20 {print $2}' | shuf -n 1000) > ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr.forCate_vr.markerid.list
+    ```
+
+    3. extract markers from the large plink file
+    ```
+    plink2 --bfile ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr --extract ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr.forCate_vr.markerid.list --make-bed --out ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr.forCate_vr
+    ```
 
 
 ### Step 2
 
-* The computation will be ~5 times slower using VCF input than using BGEN and SAV input.
-* IsSingleVarinGroupTest=TRUE is to perform single-variant association tests as well for markers included in the gene-based tests
-* --maxMAFforGroupTest can be used to specify the maximum MAF of genetic variants to be included in each gene or varaint set
-* When only testing very rare variants, e.g. maxMAFforGroupTest=0.001 or maxMAFforGroupTest=0.0001, inflation has been oberved for SKAT and SKAT-O tests. Use --method_to_CollapseUltraRare=absence_or_presence can solve the inflation issue and also speed up Step 2, especially when analyzing sequencing data which contains thousands of very reare markers in each gene or variant set.
-* Specify customized weights for markers in the gene- or region-based tests
-* weightsIncludeinGroupFile logical. Whether to specify customized weight for makers in gene- or region-based tests. If TRUE, weights are included in the group file. For vcf/sav, the genetic marker ids and weights are in the format chr:pos_ref/alt;weight. For bgen, the genetic marker ids should match the ids in the bgen filE, e.g. SNPID;weight. Each element in the line is seperated by tab. By default, FALSE
-* weights_for_G2_cond vector of float. weights for conditioning markers for gene- or region-based tests. The length equals to the number of conditioning markers, delimited by comma.
-* Same as the single-variant association tests, conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
-* Note that the order of variants in the group file needs to be consistent to variants' order in the dosage file
+* The commands are the same as the step 2 for single-variant assoc tests, except that
+    * A group file is specified (--groupFile), which contains the genetic marker IDs, annotations and weights (if any) for each set to be tested
+* Allow for multiple maskes for each set (gene or region)
+    * Use --annotation_in_groupTest to list different annotations, seperated by comma. Within each annotation combination, annotations are seperated by ':'
+        * e.g. "lof,missense:lof,missense:lof:synonymous" is to test lof only, missense+lof, and missense+lof+synonymous
+    * Use --maxMAF_in_groupTest for different max MAF cutoffs seperated by comma
+        * e.g. 0.0001,0.001,0.01 (default)
+    * Use --maxMAC_in_groupTest for different max MAC cutoffs seperated by comma
+        * e.g. 1,2 for singletons and doubletons
+        * by default, this option is not applied
+        * the max MAC will be converted to max MAF and merged to --maxMAF_in_groupTest in the analysis
+    * In the example, there will be 9 masks applied to each set and the 9 p-values will be combined based on the Cauchy combination
+* By default, SKAT-O test will performed (with BURDEN and SKAT test results output too). Use **--r.corr=1** to only perform BURDEN test
+        * If SKAT-O tests are performed (--r.corr=0), the single-variant assoc tests results are also output
+        * If only BURDEN tests are performed (--r.corr=1), the single-variant assoc tests are not performed by default. Use --is_single_in_groupTest=TRUE to output the single-variant assoc tests results.
+* Use --is_output_markerList_in_groupTest=TRUE to output marker list included in each test.
+* By default, the program first check if per-marker-weight is provided in the group file. If not, the program calcuates weights based on MAF from the Beta distribution with paraemters weights.beta. Use --is_no_weight_in_groupTest=TRUE to not use any weights in the tests.
+* The cutoffs for single markers specified using --minMAF, --minMAC, and --minInfo are also applied in the region/set-based tests
+* Same as the single-variant association tests, conditional analysis based summary stats can be performed (**--condition**)
 
 <!--
 
