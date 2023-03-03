@@ -323,28 +323,35 @@ NOTE:
 > Association results are with regard to Allele2.
 > For binary traits, the header of the output file:
 
-**CHR POS rsID SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 imputationInfo N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar**
-
 * CHR: chromosome
 * POS: genome position
-* rsID: rs ID for variant (only output for bgen input)
 * SNPID: variant ID
 * Allele1: allele 1
 * Allele2: allele 2
 * AC_Allele2: allele count of allele 2
 * AF_Allele2: allele frequency of allele 2
-* imputationInfo: imputation info. If not in dosage/genotype input file, will output 1
-* N: sample size
+* MissingRate: missing rate (If the markers in the dosage/genotype input are imputed with is_imputed_data=TRUE, imputationInfo will be output instead of MissingRate)
+* imputationInfo: imputation info (output with is_imputed_data=TRUE). If not in dosage/genotype input file, will output 1
 * BETA: effect size of allele 2
 * SE: standard error of BETA
 * Tstat: score statistic of allele 2
+* var: estimated variance of score statistic
 * p.value: p value (with SPA applied for binary traits)
 * p.value.NA: p value when SPA is not applied (only for binary traits)
 * Is.SPA.converge: whether SPA is converged or not (only for binary traits)
-* varT: estimated variance of score statistic with sample relatedness incorporated
-* varTstar: variance of score statistic without sample relatedness incorporated
-* AF.Cases: allele frequency of allele 2 in cases (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
-* AF.Controls: allele frequency of allele 2 in controls (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
+
+if --condition= is used for conditioning analysis, the conditional analysis results will be output
+* BETA_c, SE_c, Tstat_c, var_c, p.value_c, p.value.NA_c
+
+
+* AF_case: allele frequency of allele 2 in cases (only for binary traits)
+* AF_ctrl: allele frequency of allele 2 in controls (only for binary traits)
+* N_case: sample size in cases (only for binary traits)
+* N_ctrl: sample size in controls (only for binary traits)
+
+if --is_output_moreDetails=TRUE
+* homN_Allele2_cases, hetN_Allele2_cases, homN_Allele2_ctrls, hetN_Allele2_ctrls will be output for sample sizes with different genotypes in cases and controls (only for binary traits)
+
 
 ## Generate QQ plots for association p-values
 **We need to use R script for plotting, so please switch to the console in Rstutio**
@@ -415,23 +422,22 @@ less -S ./output/example_binary_positive_signal.assoc.step2.txt
 -->
 
 ### Other useful options and notes
-* --condition = genetic marker ids (**chr:pos_ref/alt for vcf/sav or marker id for bgen**) separated by comma, e.g.chr3:101651171_C/T,chr3:101651186_G/A, for conditional analysis.
 * --minMAC, --minMAF Minimum minor allele frequency and Minimum minor allele count for markers to be tested. The higher threshold between minMAC and minMAF will be used
 * --minInfo Minimum imputation score for imputed markers to be tested
-* Conditional analysis based summary stats can be performed (--condition) in Step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
+* --condition = Genetic marker ids (**chr:pos:ref:alt**) separated by comma. e.g.chr3:101651171:C:T,chr3:101651186:G:A
+* conditioning markers MUST be specified in the same order as stored in the dosage file (e.g. in the VCF file)
 * To query and test a subset of markers
-* * both variant IDs and range of chromosome positions can be specified for BGEN input (--idstoExcludeFile, --idstoIncludeFile, --rangestoExcludeFile, --rangestoIncludeFile)
-* * range chromosome positions can be specified for VCF/SAV input (--chrom, --start, --end).
-* For VCF/SAV input, --chrom MUST be specified and the string needs to be exactly the same as in the VCF/SAV, such as "01" or "chr1".  
-* For VCF/SAV input, --vcfField=DS to test dosages and  --vcfField=GT to test genotypes
-* To drop samples with missing genotypes/dosages, --IsDropMissingDosages=TRUE, if FALSE, missing genotypes/dosages will be mean imputed.
-* sampleFile is used specify a file with sample IDs for BGEN file. Please **DO NOT** include a header in the file.
-SAIGE versions >= 0.38 do not need sampleFile if VCF files are used
-## Useful options specifically for binary phenotypes
+* * both variant IDs (chr:pos:ref:alt) and range of chromosome positions (chr start end) (--idstoIncludeFile=./input/includeID.list_1, --rangestoIncludeFile=./input/includerange.txt)
+* * for VCF and SAV input, when query with chromosome range,  only one range of chromosome positions can be specified (--rangestoIncludeFile=./input/includerange_oneline.txt)
+* --markers_per_chunk can be used to specify the number of markers to test and output as one chunk. default=10000. Note that a small number may slow down the job. It is required that this number is >= 1000.
+* If LOCO=TRUE (by default), --chrom MUST be specified, so genotype/dosage file should only contain one chromosome
+* For VCF/BCF/SAV input, --vcfField=DS to test dosages and  --vcfField=GT to test genotypes. Use --vcfFile to specify VCF, BCF or SAV files. For VCF and BCF input, a .csi index file is required in the same directory. For SAV input, a .s1r index file created with savvy is required in the same directory. Index files need to have the same name as the VCF, BCF, or SAV files with suffix: csi or s1r. Note: --vcfFileIndex is used to specify the index file. This option has been removed version >= 1.1.4.
+* By default, missing genotypes/dosages will be imputed as the best guessed gentoypes/dosages (as round(2*freq) with --impute_method=best_guess). Note that currently dropping samples with missing genotypes/dosages is not supported
+* --sampleFile is used specify a file with sample IDs for bgen file.
 
-* --IsOutputAFinCaseCtrl=TRUE can be specified to output allele frequencies in cases and controls
-* --IsOutputNinCaseCtrl=TRUE can be specified to output sample sizes of cases and controls for each marker
-* --IsOutputHetHomCountsinCaseCtrl=TRUE can be specified to output heterozygous and homozygous counts in cases and controls
+## Useful options specifically for binary phenotypes
+* For binary traits, use --is_output_moreDetails=TRUE to output heterozygous and homozygous counts as well as allele frequencies in cases and controls
+* For binary traits,, effect sizes can be estimated more accurately through the Firth's Bias-Reduced Logistic Regression by setting --is_Firth_beta=TRUE and --pCutoffforFirth=0.05. The effect sizes of markers with p-value <= pCutoffforFirth will be estimated through the Firth's Bias-Reduced Logistic Regression.
 
 
 
