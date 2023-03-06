@@ -366,10 +366,15 @@ step2_SPAtests.R \
 ### Output files
 1. A file with region- or gene-based association test results
 ```
-less -S ./output/genotype_100markers_bgen_groupTest_out.txt
+less ./output/genotype_100markers_bgen_groupTest_out.txt
 #press q to quit the file view
 ```
 
+**When there are multiple annotations and MAF cutoffs are used, p-values for each set/gene are combined using the Cauchy combination method. The Cauchy p-values are shown on the rows with the second column Group "Cauchy". They can be extracted by**
+```
+grep "Cauchy" ./output/genotype_100markers_bgen_groupTest_out.txt > ./output/genotype_100markers_bgen_groupTest_out_Cauchy.txt
+less ./output/genotype_100markers_bgen_groupTest_out_Cauchy.txt
+```
 
 * The header of the output file:
  **Region	Group	max_MAF	Pvalue	Pvalue_Burden	Pvalue_SKAT	BETA_Burden	SE_Burden	MAC	MAC_case	MAC_control	Number_rare	Number_ultra_rare**
@@ -395,7 +400,7 @@ Pvalue_cond, Pvalue_Burden_cond, Pvalue_SKAT_cond, BETA_Burden_cond, SE_Burden_c
 
 2. A file with single-variant association test results for genetic variants included in the gene-based tests 
 ```
-less -S ../output/genotype_100markers_bgen_groupTest_out.txt.singleAssoc.txt
+less ./output/genotype_100markers_bgen_groupTest_out.txt.singleAssoc.txt
 #press q to quit the file view
 ```
 Same as the output by SAIGE for single-variant association tests
