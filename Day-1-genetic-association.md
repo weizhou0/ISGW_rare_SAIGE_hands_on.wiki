@@ -34,4 +34,6 @@ Markdown | Less | Pretty
 
 6. The programs of the four methods have been pre-installed in the workshop cluster for the hands-on. Here are the [ways](https://saigegit.github.io/SAIGE-doc/docs/Installation.html) to install them in your own machines for future data analyses.
 
+7. Detailed documentation of SAIGE/SAIGE-GENE can be found here [https://saigegit.github.io/SAIGE-doc/](https://saigegit.github.io/SAIGE-doc/)
+
 
