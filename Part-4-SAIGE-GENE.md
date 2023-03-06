@@ -417,10 +417,10 @@ Same as the output by SAIGE for single-variant association tests
 ### Step 1
 * Multiple variance ratios need to be estimated based on different minor allele count categories with *--isCateVarianceRatio=TRUE*
 * * Different from Step 1 in SAIGE for single-variant tests in SAIGE, in which only a single variance ratio is estiamted
-    * By default, two variance ratios are estiamted for 10 <= MAC < 20 and MAC >= 20.
-    * Use *--cateVarRatioMinMACVecExclude* and *--cateVarRatioMaxMACVecInclude* to modify the MAC categories
-    * Note that the PLINK file need to contain at least 200 variants whose MAC fall in these categories.
-    * This PLINK file is ONLY used for variance ratio estimation and contains random markers extracted from the PLINK file that is LD pruned and used for GRM and variance ratio estimation
+* * By default, two variance ratios are estiamted for 10 <= MAC < 20 and MAC >= 20.
+* * Use *--cateVarRatioMinMACVecExclude* and *--cateVarRatioMaxMACVecInclude* to modify the MAC categories
+* * Note that the PLINK file need to contain at least 200 variants whose MAC fall in these categories.
+* * This PLINK file is ONLY used for variance ratio estimation and contains random markers extracted from the PLINK file that is LD pruned and used for GRM and variance ratio estimation
 
 
 <!--
@@ -445,20 +445,20 @@ Same as the output by SAIGE for single-variant association tests
 ### Step 2
 
 * The commands are the same as the step 2 for single-variant assoc tests, except that
-    * A group file is specified (--groupFile), which contains the genetic marker IDs, annotations and weights (if any) for each set to be tested
+* * A group file is specified (--groupFile), which contains the genetic marker IDs, annotations and weights (if any) for each set to be tested
 * Allow for multiple maskes for each set (gene or region)
-    * Use --annotation_in_groupTest to list different annotations, seperated by comma. Within each annotation combination, annotations are seperated by ':'
-        * e.g. "lof,missense:lof,missense:lof:synonymous" is to test lof only, missense+lof, and missense+lof+synonymous
-    * Use --maxMAF_in_groupTest for different max MAF cutoffs seperated by comma
-        * e.g. 0.0001,0.001,0.01 (default)
-    * Use --maxMAC_in_groupTest for different max MAC cutoffs seperated by comma
-        * e.g. 1,2 for singletons and doubletons
-        * by default, this option is not applied
-        * the max MAC will be converted to max MAF and merged to --maxMAF_in_groupTest in the analysis
-    * In the example, there will be 9 masks applied to each set and the 9 p-values will be combined based on the Cauchy combination
+* * Use --annotation_in_groupTest to list different annotations, seperated by comma. Within each annotation combination, annotations are seperated by ':'
+* * * e.g. "lof,missense:lof,missense:lof:synonymous" is to test lof only, missense+lof, and missense+lof+synonymous
+* * Use --maxMAF_in_groupTest for different max MAF cutoffs seperated by comma
+* * * e.g. 0.0001,0.001,0.01 (default)
+* * Use --maxMAC_in_groupTest for different max MAC cutoffs seperated by comma
+* * * e.g. 1,2 for singletons and doubletons
+* * * * by default, this option is not applied
+* * * * the max MAC will be converted to max MAF and merged to --maxMAF_in_groupTest in the analysis
+* * In the example, there will be 9 masks applied to each set and the 9 p-values will be combined based on the Cauchy combination
 * By default, SKAT-O test will performed (with BURDEN and SKAT test results output too). Use **--r.corr=1** to only perform BURDEN test
-        * If SKAT-O tests are performed (--r.corr=0), the single-variant assoc tests results are also output
-        * If only BURDEN tests are performed (--r.corr=1), the single-variant assoc tests are not performed by default. Use --is_single_in_groupTest=TRUE to output the single-variant assoc tests results.
+* * If SKAT-O tests are performed (--r.corr=0), the single-variant assoc tests results are also output
+* * If only BURDEN tests are performed (--r.corr=1), the single-variant assoc tests are not performed by default. Use --is_single_in_groupTest=TRUE to output the single-variant assoc tests results.
 * Use --is_output_markerList_in_groupTest=TRUE to output marker list included in each test.
 * By default, the program first check if per-marker-weight is provided in the group file. If not, the program calcuates weights based on MAF from the Beta distribution with paraemters weights.beta. Use --is_no_weight_in_groupTest=TRUE to not use any weights in the tests.
 * The cutoffs for single markers specified using --minMAF, --minMAC, and --minInfo are also applied in the region/set-based tests
