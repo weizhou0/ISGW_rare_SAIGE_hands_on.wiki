@@ -153,7 +153,8 @@ For more detailed parameter list. You may run
 step1_fitNULLGLMM.R --help
 
 
-**The screen output ends with the following text if the job above has been run successfully**
+**The screen output ends with the following text if the job above has been run successfully. The values in the decimal might be different due to the rounding errors of different machines**
+
 ![screen output](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/ScreenShot_Step1_SAIGEGENE_new.png)
 
 
@@ -200,20 +201,23 @@ step1_fitNULLGLMM.R     \
 1. Dosage/genotype file containing dosages or genotypes of markers to test <br/>
 SAIGE supports different formats for dosages: VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html) and [SAV](https://github.com/statgen/savvy).We will use BGEN in the example today
 
-<!--
+
 * BGEN
 ```
 ./input/genotype_100markers.bgen
 ./input/genotype_100markers.bgen.bgi
 ```
 
+2. 
+./input/samplelist.txt
+
+
+<!--
 * VCF containing genotypes
 ```
 zcat ./input/genotype_10markers.vcf.gz | less -S
 ./input/genotype_10markers.vcf.gz.csi
 ```
--->
-
 
 * VCF containing dosages and the VCF index file
 ```
@@ -221,6 +225,8 @@ zcat ./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz | less -S
 # press q to quit the file view
 ```
 index file:  ./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz.csi
+
+-->
 
 <!--
 * SAV
@@ -230,17 +236,17 @@ index file:  ./input/seedNumLow_1_seedNumHigh_200.DS.vcf.gz.csi
 ```
 -->
 
-2. Model file **from step 1**
-./output/example_binary.rda
+3. Model file **from step 1**
+./output/example_binary_sparseGRM.rda
 
 
-3. Variance ratio file **from step 1, but has categorical variance ratios**
-./output/example_binary_cate.varianceRatio.txt
+4. Variance ratio file **from step 1, but has categorical variance ratios**
+./output/example_binary_sparseGRM.varianceRatio.txt
 
 
 **specific to SAIGE-GENE**
 
-4. Group file <br/>
+5. Group file <br/>
 ```
 less -S ./input/group_new_chrposa1a2.txt
 #press q to quit the file view
@@ -250,10 +256,10 @@ less -S ./input/group_new_chrposa1a2.txt
   There can be a third line, which has the gene/set name, followed by "wegiht" and user-specified weights for variants. The third line is optional. If it is not included in the group file, the weights will be calcuated as beta(MAF, 1, 25) by default. <br/>
 
 
-5. a file storing the sparse GRM (output by step 0, same input for step 1)  <br/>
+6. a file storing the sparse GRM (output by step 0, same input for step 1)  <br/>
 ./output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx
 
-6. a file storing IDs of the samples in the sparse GRM (output by step 0, same input for step 1) <br/>
+7. a file storing IDs of the samples in the sparse GRM (output by step 0, same input for step 1) <br/>
 ./output/sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 
 ### Perform set-based association tests
