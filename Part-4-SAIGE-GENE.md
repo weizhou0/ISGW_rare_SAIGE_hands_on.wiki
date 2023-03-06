@@ -19,7 +19,7 @@ Table of Contents
       * [Perform set-based association tests](#perform-set-based-association-tests)
       * [Output files](#output-files-2)
    * [Notes and other useful options for SAIGE-GENE](#notes-and-other-useful-options-for-saige-gene)
-      * [More detailed doc](#step-1)
+      * [More detailed doc](##additional-documentation-can-be-found-here)
       * [Pipeline to analyze UKBB WES data on DNANexus](#step-2)
       * [Step 1](#step-1)
       * [Step 2](#step-2)
