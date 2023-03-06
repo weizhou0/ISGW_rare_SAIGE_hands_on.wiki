@@ -416,7 +416,7 @@ Same as the output by SAIGE for single-variant association tests
 
 ### Step 1
 * Multiple variance ratios need to be estimated based on different minor allele count categories with *--isCateVarianceRatio=TRUE*
-    * Different from Step 1 in SAIGE for single-variant tests in SAIGE, in which only a single variance ratio is estiamted
+* * Different from Step 1 in SAIGE for single-variant tests in SAIGE, in which only a single variance ratio is estiamted
     * By default, two variance ratios are estiamted for 10 <= MAC < 20 and MAC >= 20.
     * Use *--cateVarRatioMinMACVecExclude* and *--cateVarRatioMaxMACVecInclude* to modify the MAC categories
     * Note that the PLINK file need to contain at least 200 variants whose MAC fall in these categories.
