@@ -408,8 +408,8 @@ Same as the output by SAIGE for single-variant association tests
 
 ## Notes and other useful options for SAIGE-GENE
 
-### Additional documentation can be found here
-
+### Additional documentation can be found [here](https://saigegit.github.io/SAIGE-doc/docs/set.html)
+### [Pipeline](https://saigegit.github.io/SAIGE-doc/docs/UK_Biobank_WES_analysis.html) to analyze whole-exome sequencing data in UKBB on DNANexus 
 ### Step 1
 * Multiple variance ratios need to be estimated based on different minor allele count categories with *--isCateVarianceRatio=TRUE*
     * Different from Step 1 in SAIGE for single-variant tests in SAIGE, in which only a single variance ratio is estiamted
