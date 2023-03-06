@@ -208,8 +208,12 @@ SAIGE supports different formats for dosages: VCF, BCF, [BGEN](http://www.well.o
 ./input/genotype_100markers.bgen.bgi
 ```
 
-2. 
-./input/samplelist.txt
+2. Sample file <br/>
+This file contains one column for sample IDs corresponding to the sample order in the dosage file. **No header is included.**
+The file is ONLY for BGEN input.
+```
+head ./input/samplelist.txt
+```
 
 
 <!--
