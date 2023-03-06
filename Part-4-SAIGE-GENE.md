@@ -20,7 +20,7 @@ Table of Contents
       * [Output files](#output-files-2)
    * [Notes and other useful options for SAIGE-GENE](#notes-and-other-useful-options-for-saige-gene)
       * [More detailed doc](##additional-documentation-can-be-found-here)
-      * [Pipeline to analyze UKBB WES data on DNANexus](#step-2)
+      * [Pipeline to analyze UKBB WES data on DNANexus](#pipeline-to-analyze-whole-exome-sequencing-data-in-ukbb-on-dnanexus)
       * [Step 1](#step-1)
       * [Step 2](#step-2)
 
