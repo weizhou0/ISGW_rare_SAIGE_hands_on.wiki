@@ -408,6 +408,8 @@ Same as the output by SAIGE for single-variant association tests
 
 ## Notes and other useful options for SAIGE-GENE
 
+### Additional documentation can be found here
+
 ### Step 1
 * Multiple variance ratios need to be estimated based on different minor allele count categories with *--isCateVarianceRatio=TRUE*
     * Different from Step 1 in SAIGE for single-variant tests in SAIGE, in which only a single variance ratio is estiamted
@@ -416,6 +418,8 @@ Same as the output by SAIGE for single-variant association tests
     * Note that the PLINK file need to contain at least 200 variants whose MAC fall in these categories.
     * This PLINK file is ONLY used for variance ratio estimation and contains random markers extracted from the PLINK file that is LD pruned and used for GRM and variance ratio estimation
 
+
+<!--
 * (Optional) To prepare for the plink file with random markers used for variance ratio estimation 
     * get ids for 1000 random markers for each MAC category
     1. calcuate allele counts for each marker in the large plink file
@@ -432,7 +436,7 @@ Same as the output by SAIGE for single-variant association tests
     ```
     plink2 --bfile ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr --extract ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr.forCate_vr.markerid.list --make-bed --out ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly_22chr.forCate_vr
     ```
-
+-->
 
 ### Step 2
 
