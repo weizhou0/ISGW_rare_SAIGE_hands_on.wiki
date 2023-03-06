@@ -1,4 +1,7 @@
 Welcome to hands-on for the rare+SAIGE session of the 2023 International Statistical Genetics Workshop! <br/>
+
+- Wei Zhou and Luke M. Evans  
+
 There are 4 tutorials corresponding to the 4 lectures, each introducing one method for genetic association tests. 
 
 | Practical        | Method           | Single-variant association tests  <br> (common variants)  |Set-based association tests  <br> (rare variants)  |Related samples  |Case-control imbalance of binary traits  |
