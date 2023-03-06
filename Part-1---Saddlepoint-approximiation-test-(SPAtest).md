@@ -1,6 +1,6 @@
-In this section, we will go over how to run the Saddlepoint Approximation Test (SPA test) on binary phenotypes with unbalanced case-control ratios. <br/>
-- by Rounak Dey <br/>
-We will run all commands using Rstudio.
+* In this section, we will go over how to run the Saddlepoint Approximation Test (SPA test) on binary phenotypes with unbalanced case-control ratios. <br/>
+* This section was made by Rounak Dey <br/>
+* We will run all commands using Rstudio.
 
 
 Table of Contents
