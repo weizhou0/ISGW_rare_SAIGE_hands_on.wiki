@@ -1,6 +1,6 @@
-This tutorial will help people get familiar with R package SKAT and
-learn how to run rare variant association tests with SKAT.<br/>
-We will run all commands using Rstudio. All comments start with "#" and output start with "##"
+* This tutorial will help people get familiar with R package SKAT and learn how to run rare variant association tests with SKAT.<br/>
+* This section was made by Zhangchen Zhao
+* We will run all commands using Rstudio. All comments start with "#" and output start with "##"
 
 
 
